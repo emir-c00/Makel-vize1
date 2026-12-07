@@ -1,0 +1,72 @@
+Normal gerilme σ ile kayma gerilmesi τ arasındaki fark?	σ kesite diktir: çeker ya da bastırır (çekme, basma, eğilme). | τ kesite paraleldir: kaydırır (kesme, burulma).	Mukavemet
+Eğilme gerilmesi formülü? Dolu dairede W?	σe = Me / W | Dolu daire: W = πd³/32 ≈ 0,1·d³ | Tarafsız eksende 0, dış lifte en büyük.	Mukavemet
+Burulma gerilmesi formülü? Dolu dairede Wp?	τb = Mb / Wp | Dolu daire: Wp = πd³/16 ≈ 0,2·d³ = 2W | Merkezde 0, yüzeyde en büyük.	Mukavemet
+Dikdörtgen kesit (b × h) için I ve W?	I = b·h³/12, W = b·h²/6 | h: eğilme yönündeki boyut.	Mukavemet
+Halka kesit (dış D, iç d) için W ve Wp?	W = π(D⁴ − d⁴)/(32D) | Wp = π(D⁴ − d⁴)/(16D)	Mukavemet
+von Mises ve Tresca: σv (yalnız σ ve τ varken)?	Mises: √(σ² + 3τ²) — sünek, en gerçekçi; cıvatada bu. | Tresca: √(σ² + 4τ²) — sünek, emniyetli taraf; her zaman daha büyük çıkar.	Mukavemet
+En büyük normal gerilme hipotezi: formül ve kullanım?	σv = ½·[σ + √(σ² + 4τ²)] | Gevrek malzeme. Föyde titreşimli kaynak örneğinde kullanıldı.	Mukavemet
+σ ile τ'yu birleştirme kuralı?	Önce aynı türleri kendi arasında topla: σ = F/A ± M/W. | Sonra hipotezle σv'ye çevir. Hipotez en son.	Mukavemet
+Statik ve dinamik yükte emniyet gerilmesi?	Statik: σem = σAk/S (gevrekte σK/S) | Dinamik: σem = σD/S (tam değişken) ya da σT/S (titreşimli)	Mukavemet
+αk nedir, neye bağlıdır?	Gerilme yığılma (şekil) faktörü: σmaks = αk·σn. | Çentiğin şekline, boyutlara ve zorlanma türüne bağlı; malzemeye bağlı değil.	Mukavemet
+Çentik etkisi ne zaman hesaba katılır?	Statik + sünek: pek katılmaz. | Statik + gevrek: katılır. | Dinamik: her malzemede katılır.	Mukavemet
+Birim çevirme: daN/cm² → N/mm², daN·cm → N·mm, N·m → N·mm?	daN/cm² ÷ 10 = N/mm² | daN·cm × 100 = N·mm | N·m × 1000 = N·mm	Mukavemet
+Çekme diyagramında σAk ve σK?	σAk: akma sınırı, kalıcı şekil değişiminin başladığı gerilme (belirgin değilse σ0,2). | σK: diyagramın tepesi, çekme (kopma) mukavemeti.	Mukavemet
+Kesmede en büyük kayma, ortalamanın kaç katı?	Daire 4/3, dikdörtgen 3/2. Bağlantı hesaplarında çoğunlukla ortalama τ = F/A kullanılır.	Mukavemet
+Köşe dikişinde a nedir? z ile ilişkisi?	a: kökten dikiş üçgeninin hipotenüsüne dik yükseklik (boğaz). | a = z·cos45° ≈ 0,7·z; en az 3 mm.	Kaynak
+Alın dikişinde a?	a = t (sac kalınlığı); kalınlıklar farklıysa ince sacınki.	Kaynak
+Dikiş hesap boyu: açık dikiş, kapalı dikiş?	Açık: l = l₁ − 2a (her uçtan krater). | Kapalı (çepeçevre): uç yok, tam boy. | Uçlar sonradan kesilen parçaya taşınmışsa l = b.	Kaynak
+Kaynak emniyet gerilmesi formülü?	σkem = v₁·v₂·v₃·σem | σem = σAk/S (statik); σD/S ya da σT/S (dinamik)	Kaynak
+v₁ nedir? Statikte değeri?	Dikiş faktörü: dikiş şeklinin çentik etkisi. | Statikte 1. Dinamikte tablodan: alın 0,42–0,9; köşe 0,22–0,8.	Kaynak
+v₂ değerleri?	Eski: I. kalite 1,0; II. kalite 0,8; III. kalite 0,5. | Yeni: 0,5 / 0,8 / 0,9 / 1,0.	Kaynak
+v₃ değerleri (çelik)?	Alın, çekme–basma–eğilme: 1,0 | Alın, kesme–burulma: 0,8 | Köşe dikişi, her zorlanma: 0,8	Kaynak
+Statik kaynak mukayese gerilmesi (DIN 18800)?	σv = √(σ⊥² + τ⊥² + τ∥²) ≤ σkem	Kaynak
+σ⊥, τ⊥, τ∥ ne demek?	σ⊥: dikişe dik normal gerilme | τ⊥: dikişe dik kayma | τ∥: dikiş doğrultusunda kayma	Kaynak
+Eksantrik yüklü dikişte ilk iş?	Kuvveti dikiş grubunun ağırlık merkezine taşı: kuvvet + M = F·L. | Moment dikiş düzlemine dik düzlemde → eğilme; dikiş düzleminde → burulma.	Kaynak
+İki düşey paralel köşe dikişi (a, l): eğilmede I ve W?	I = 2·a·l³/12 | W = I/(l/2) | σ⊥ = M/W, τ∥ = F/(2·a·l)	Kaynak
+Halka (çepeçevre) dikişte burulma: Ip ve τ?	Ip = π[(d + 2a)⁴ − d⁴]/32 | τ = Mb/Ip · (d + 2a)/2	Kaynak
+Köşebentte iki dikişin kuvvet paylaşımı?	F₁e₁ = F₂e₂ ve F₁ + F₂ = F → F₁ = F·e₂/(e₁ + e₂). | Kuvvet çizgisine yakın dikiş daha çok taşır. | li = Fi/(a·σkem) (+2a krater payı)	Kaynak
+Kesme kuvvetini hangi dikişler taşır?	Yalnız kuvvete paralel dikişler. Ulaşılması güç dikişler hesaba katılmaz.	Kaynak
+0 → Fmaks arası değişen yükte kaynak hesabı?	Yük titreşimli: gerilmeler Fmaks ile; σem = σT/S; v₁ dinamik tablodan.	Kaynak
+Kutu profilin çevresel dikişinde I?	Dikiş, profilin dış yüzüne yatırılmış kare halka: I = (B⁴ − b⁴)/12, B = b + 2a. | V2025G1-6: B = 112, b = 100 mm.	Kaynak
+Halka dikişte moment kolu nereden ölçülür?	Kuvvetin mil eksenine uzaklığından. Çözümlü soru 4.1: 60 + 40/2 = 80 mm.	Kaynak
+Helis açısı α ve görünür sürtünme açısı ρ′?	tan α = P/(π·d₂) | tan ρ′ = μ/cos(β/2); metrik vidada β = 60°	Cıvata
+Sıkma ve çözme momenti?	M = Fön·[(d₂/2)·tan(α ± ρ′) + μA·DK/2] | + sıkma, − çözme. DK ≈ 1,4·d (baş ya da somun altı).	Cıvata
+Otoblokaj şartı?	α ≤ ρ′: yük kalkınca vida kendiliğinden geri dönmez. Bağlama vidalarında istenir.	Cıvata
+Vida verimi ve otoblokajlı vidada üst sınır?	η = tan α / tan(α + ρ′) | Otoblokajlı vidada η &lt; %50.	Cıvata
+Kalite sınıfı X.Y'den σK ve σAk? (8.8)	σK = 100·X, σAk = 10·X·Y [N/mm²] | 8.8: σK = 800, σAk = 640 N/mm²	Cıvata
+Gerilme kesiti As?	ds = (d₂ + d₃)/2, As = π·ds²/4	Cıvata
+Sıkılmış cıvatada σç, τb ve σv?	σç = Fön/As | τb = Fön·(d₂/2)·tan(α + ρ′) / (π·ds³/16) | σv = √(σç² + 3τb²)	Cıvata
+Sürtünme bağlı (enine yüklü) bağlantıda gereken ön gerilme?	Fön = S·F/(z·μ); z cıvata sayısı. Enine kuvvet sürtünmeyle taşınır, cıvata kesmeye çalışmaz.	Cıvata
+Diş ezilmesi ve somun yüksekliği?	p = F/(i·π·d₂·H₁) ≤ pem; m = i·P | i: taşıyan diş sayısı, H₁: diş taşıma derinliği	Cıvata
+Ön gerilme üçgeni: cıvataya ek kuvvet Fz, parçaların boşalması Fb?	Fz = Fiş·Cz/(Cz + CD) | Fb = Fiş·CD/(Cz + CD) | Fz + Fb = Fiş	Cıvata
+Cıvatadaki en büyük kuvvet ve kalan sıkma kuvveti?	Fmaks = Fön + Fz | F′ön = Fön − Fb &gt; 0 olmalı (bağlantı ayrılmamalı).	Cıvata
+Rijitlik; farklı çaplı bölgeleri olan cıvata?	C = E·A/l | Seri bağlı bölgeler: 1/C = Σ 1/Ci	Cıvata
+Oturma kaybı?	Fo = δo/(1/Cz + 1/CD); vida dişlerinde δo ≈ 3 µm. | Montaj kuvveti − kayıp = Fön.	Cıvata
+Cıvatada dinamik (genlik) kontrolü?	σg = (Fz/2)/As ≤ σA/S (Fz 0 ↔ maks) | Statik için ayrıca Fmaks/As ≤ σAk/S.	Cıvata
+Önerilen Fön/Fiş oranı?	≥ 2,5; contalı bağlantıda 3,5; sızdırmazlıkta 3…5.	Cıvata
+Cıvatayı esnek yapmak (Cz küçük) ne kazandırır?	Fz = Fiş·Cz/(Cz + CD) küçülür → ek kuvvet ve genlik azalır, yorulma ömrü artar. | Yol: şaftı incelt (uzar cıvata) ya da uzat (burç + uzun cıvata).	Cıvata
+Hareket vidası: somun yüksekliği; diferansiyel ve entegral vida?	m = F·P/(π·d₂·H₁·pem) | Diferansiyel vidada bir turdaki ilerleme P₁ − P₂, entegralde P₁ + P₂.	Cıvata
+Boru geçme lehimde eksenel kuvvet: alan ve gerilme?	A = π·da·lü; τ = F/A ≤ τem	Lehim
+Boru geçme lehimde burulma momenti?	Moment çevre kuvvetine çevrilir: Ft = 2Mt/da | τ = 2Mt/(da·A), A = π·da·lü | Taşınabilen moment: M = τem·π·da²·lü/2	Lehim
+Bindirme lehiminde alan: tek ve çift bindirme?	Tek: A = lü·b | Çift bindirme ya da çift kapak: A = 2·lü·b | τ = F/A	Lehim
+Lehimde bindirme uzunluğu ve lehim aralığı?	lü = (3…5)·t | Aralık: yumuşak lehimde 0,05–0,2 mm, sertte 0,1–0,25 mm (kapiler doldurma için).	Lehim
+Mile lehimli kol (çözümlü soru 5.1) kalıbı?	A = π·d·b → Ft = τem·A → M = Ft·d/2 → Fmaks = M/l | l: kuvvetin mil eksenine uzaklığı	Lehim
+Tek ve çift bindirme yapıştırmada gerilme?	Tek: τ = F/(lü·b) ≤ τem | Çift: A = 2·lü·b	Yapıştırma
+Optimum bindirme oranı ve uzunluğu?	u = l/t; uopt = σAk/τyap; l = u·t. | Önerilen: çelikte 5–7,5; alüminyumda 5–10.	Yapıştırma
+Yapıştırmada emniyet katsayısı neden yüksek?	Hesap ancak mertebe verir (yüzey hazırlığı, sıcaklık, yaşlanma etkiler); föyde S = 10.	Yapıştırma
+Yapıştırılarak kapatılan boru tabanı (çözümlü soru 6.1) kalıbı?	A = π·d·h → h ≥ F/(τem·π·d). Teorik değer çok küçükse imalata uygun en küçük ölçü (ör. 3 mm) seçilir ve yazılır.	Yapıştırma
+Yapıştırılmış mil–göbekte moment ve güç?	M = τ·π·d²·b/2 (b: göbek genişliği) | P [kW] = M [N·m]·n [d/dak] / 9550	Yapıştırma
+Parçanın sürekli mukavemeti nasıl bulunur?	σD,parça = b0·b1·σD / βk | b0 boyut, b1 yüzey faktörü (≤ 1), βk çentik faktörü (≥ 1).	Yorulma
+Ortalama ve genlik gerilmesi?	σm = (σüst + σalt)/2 | σg = (σüst − σalt)/2 | Tam değişken: σm = 0. Titreşimli: σalt = 0.	Yorulma
+Dinamik yükte emniyet nasıl kontrol edilir?	Parçanın Smith diyagramından o σm için izin verilen genlik σD′ okunur; S = σD′/σg ≥ Sgerekli.	Yorulma
+Perçinde kesme ve ezilme formülleri?	τ = F / (z·m·πd²/4) | p = F / (z·d·smin) | m: tesir sayısı (bindirme 1, çift ek lama 2).	Perçin
+Levhada net kesit ve kenar yırtılması?	σ = F / [(b − zkrit·d)·s] | τ = F / [z·2(e1 − d/2)·s]	Perçin
+Eksantrik yüklü perçin grubunda en çok yüklenen perçin?	Doğrudan pay F/z + moment payı F·l·ri/Σr²; vektörel topla, en uzak ve payların aynı yöne baktığı perçin.	Perçin
+Pres geçmede iletilen moment?	Ms = μ·p·π·d²·b/2 ≥ k·Md	Mil–göbek
+Dolu milde gerekli sıkılık ve pürüz kaybı?	U = 2pd / [E(1 − QG²)], QG = d/DG | ΔU = 0,8(RzM + RzG); ölçülen sıkılık ≥ U + ΔU.	Mil–göbek
+Geçmenin en küçük ve en büyük sıkılığı?	Umin = ei − ES (moment şartı) | Umaks = es − EI (göbek akmamalı)	Mil–göbek
+Konik geçmede takma ve sökme kuvveti?	Fe = N(sin α/2 + μ cos α/2) | Fs = N(μ cos α/2 − sin α/2) | N ≈ p·π·dm·b; koniklik C: tan(α/2) = C/2.	Mil–göbek
+Yarık göbekte cıvata kuvveti?	k·Md = μ·FN·d; mafsala göre Fön·lcıvata = FN·lmil; p = FN/(d·b).	Mil–göbek
+Feder boyu nasıl bulunur?	Ft = 2Md/d; p = Ft/(t1·l) milde, Ft/(t2·l) göbekte; τ = Ft/(b·l). Büyük boy alınır.	Mil–göbek
+Perno çapı nasıl bulunur?	M = F(b + b1)/4; σ = M/(πd³/32) ≤ σem → d. Kontrol: τ = F/(2·πd²/4), pgöz = F/(b·d), pçatal = F/(2b1·d).	Pim–perno
+Eğilmeye çalışan pimde en büyük yüzey basıncı?	pmaks = F(4 + 6h/t)/(d·t) | h: kuvvetin yüksekliği, t: gömülme derinliği (t/d = 4…5).	Pim–perno

@@ -1,0 +1,287 @@
+<title>MAK301 Kartlar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, quick sessions between classes
+   IDEA çizgili fiş kartı destesi: üstte kırmızı başlık çizgisi, mavi satır çizgileri
+   PICTURE ortada büyük tek kart; dokununca arkası, altında Bildim / Bilemedim
+   COLOUR beyaz zemin, lacivert mürekkep, kırmızı başlık çizgisi, yeşil bildim, turuncu bilemedim
+   TYPE IBM Plex Sans 700 + IBM Plex Sans
+   LAYOUT başlık ve filtreler üstte tek blok; kart ekranın ortasında; telefonda kart tam genişlik, düğmeler başparmak boyu */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1522);
+--paper:light-dark(#f3f5f9,#172033);
+--card:light-dark(#fffdf7,#1b2540);
+--ink:light-dark(#14213d,#e8edf6);
+--muted:light-dark(#566079,#a9b3c7);
+--line:light-dark(#d6dce7,#2c3a55);
+--rule:light-dark(#e04b4b,#ff7b7b);
+--lines:light-dark(rgba(27,99,212,.13),rgba(116,173,255,.12));
+--ok:light-dark(#1f7a36,#5fd17f);
+--no:light-dark(#d9480f,#ff8f57);
+--chip:light-dark(#eef2f8,#1d2a42)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 6px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.stat{color:var(--muted);font-size:15px;white-space:nowrap}
+.filters{display:grid;gap:10px;padding-block:8px 14px}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans",system-ui,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 13px;font:500 14.5px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{opacity:.7;font-weight:400;margin-left:4px}
+.chip.weak[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.stage{display:grid;gap:12px;padding-bottom:20px}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:clamp(280px,46vh,420px);padding:52px 22px 22px;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line);background-image:repeating-linear-gradient(180deg,transparent 0,transparent 31px,var(--lines) 31px,var(--lines) 32px);background-position:0 44px}
+.card::before{content:"";position:absolute;left:0;right:0;top:40px;height:2px;background:var(--rule);opacity:.85}
+.card .meta{position:absolute;top:11px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted)}
+.card .meta b{color:var(--ink);font-weight:600}
+.card .side{font-size:13px;font-weight:600;color:var(--rule);margin-bottom:6px}
+.card .txt{font-size:clamp(19px,2.6vw,23px);line-height:1.45;font-weight:500}
+.card.back .txt{font-size:clamp(16.5px,2.2vw,18.5px);font-weight:400;line-height:1.55}
+.card .txt ul{margin:6px 0;padding-left:20px}
+.card .txt li{margin:3px 0}
+.card .q{font-size:15px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.card .src{margin-top:auto;padding-top:12px;font-size:13px;color:var(--muted)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns button,.show{border:0;border-radius:12px;font:700 17px "IBM Plex Sans",system-ui,sans-serif;padding:15px 12px;cursor:pointer;min-height:54px}
+.show{width:100%;background:var(--ink);color:var(--bg)}
+.b-no{background:var(--no);color:#fff}
+.b-ok{background:var(--ok);color:#fff}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--rule);outline-offset:2px}
+.hint{font-size:13.5px;color:var(--muted);text-align:center}
+.done{background:var(--paper);border-radius:14px;padding:22px;text-align:center}
+.done h2{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}
+.done .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.done button{border:0;border-radius:12px;padding:13px 18px;font:700 16px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.done button.alt{background:var(--chip);color:var(--ink)}
+section.more{border-top:1px solid var(--line);padding-block:20px 40px}
+section.more h3{font-size:18px;margin:0 0 6px}
+section.more p{margin:6px 0;max-width:70ch;font-size:15px}
+.exp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.exp button{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.ok-msg{color:var(--ok);font-size:14px}
+@media(max-width:560px){.card{padding:50px 16px 18px}.seg button{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+<header><h1>MAK301 Kartlar</h1><div class="stat" id="stat">—</div></header>
+<div class="filters">
+<div class="seg" role="group" aria-label="Deste">
+<button type="button" data-deck="all" aria-pressed="true">Hepsi</button>
+<button type="button" data-deck="s" aria-pressed="false">Sayısal</button>
+<button type="button" data-deck="z" aria-pressed="false">Sözel</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Konular"></div>
+</div>
+<div class="stage">
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<div id="area"></div>
+<p class="hint">Karta dokun ya da boşluk tuşuna bas: arkası. ← bilemedim, → bildim. Bilemediğin kart birkaç kart sonra geri gelir.</p>
+</div>
+<section class="more">
+<h3>Anki ya da Quizlet'e aktar</h3>
+<p>Seçili deste ve konulardaki kartları sekmeyle ayrılmış metin olarak kopyala. Quizlet'te "İçe aktar"a yapıştır (terim ile tanım arası: sekme, kartlar arası: yeni satır). Anki için sohbetteki dosyayı kullan.</p>
+<div class="exp"><button type="button" id="copyBtn">Seçili kartları kopyala</button><span id="copyMsg" class="ok-msg" aria-live="polite"></span></div>
+<details><summary>Metni göster</summary><textarea id="tsv" readonly></textarea></details>
+</section>
+</div>
+
+<script>
+{
+const T=["Mukavemet","Yorulma","Kaynak","Lehim","Yapıştırma","Perçin","Cıvata","Mil–göbek","Pim–perno"];
+const C=[
+["m1","s","Mukavemet","Normal gerilme σ ile kayma gerilmesi τ arasındaki fark?","σ kesite <b>diktir</b>: çeker ya da bastırır (çekme, basma, eğilme).<br>τ kesite <b>paraleldir</b>: kaydırır (kesme, burulma).",""],
+["m2","s","Mukavemet","Eğilme gerilmesi formülü? Dolu dairede W?","σ<sub>e</sub> = M<sub>e</sub> / W<br>Dolu daire: W = πd³/32 ≈ 0,1·d³<br>Tarafsız eksende 0, dış lifte en büyük.",""],
+["m3","s","Mukavemet","Burulma gerilmesi formülü? Dolu dairede W<sub>p</sub>?","τ<sub>b</sub> = M<sub>b</sub> / W<sub>p</sub><br>Dolu daire: W<sub>p</sub> = πd³/16 ≈ 0,2·d³ = 2W<br>Merkezde 0, yüzeyde en büyük.",""],
+["m4","s","Mukavemet","Dikdörtgen kesit (b × h) için I ve W?","I = b·h³/12, W = b·h²/6<br>h: eğilme yönündeki boyut.",""],
+["m5","s","Mukavemet","Halka kesit (dış D, iç d) için W ve W<sub>p</sub>?","W = π(D⁴ − d⁴)/(32D)<br>W<sub>p</sub> = π(D⁴ − d⁴)/(16D)",""],
+["m6","s","Mukavemet","von Mises ve Tresca: σ<sub>v</sub> (yalnız σ ve τ varken)?","Mises: √(σ² + <b>3</b>τ²) — sünek, en gerçekçi; <b>cıvatada bu</b>.<br>Tresca: √(σ² + <b>4</b>τ²) — sünek, emniyetli taraf; her zaman daha büyük çıkar.",""],
+["m7","s","Mukavemet","En büyük normal gerilme hipotezi: formül ve kullanım?","σ<sub>v</sub> = ½·[σ + √(σ² + 4τ²)]<br>Gevrek malzeme. Föyde titreşimli kaynak örneğinde kullanıldı.",""],
+["m8","s","Mukavemet","σ ile τ'yu birleştirme kuralı?","Önce aynı türleri kendi arasında topla: σ = F/A ± M/W.<br>Sonra hipotezle σ<sub>v</sub>'ye çevir. Hipotez en son.",""],
+["m9","s","Mukavemet","Statik ve dinamik yükte emniyet gerilmesi?","Statik: σ<sub>em</sub> = σ<sub>Ak</sub>/S (gevrekte σ<sub>K</sub>/S)<br>Dinamik: σ<sub>em</sub> = σ<sub>D</sub>/S (tam değişken) ya da σ<sub>T</sub>/S (titreşimli)",""],
+["m10","s","Mukavemet","α<sub>k</sub> nedir, neye bağlıdır?","Gerilme yığılma (şekil) faktörü: σ<sub>maks</sub> = α<sub>k</sub>·σ<sub>n</sub>.<br>Çentiğin şekline, boyutlara ve zorlanma türüne bağlı; <b>malzemeye bağlı değil</b>.",""],
+["m11","s","Mukavemet","Çentik etkisi ne zaman hesaba katılır?","Statik + sünek: pek katılmaz.<br>Statik + gevrek: katılır.<br>Dinamik: her malzemede katılır.",""],
+["m12","s","Mukavemet","Birim çevirme: daN/cm² → N/mm², daN·cm → N·mm, N·m → N·mm?","daN/cm² ÷ 10 = N/mm²<br>daN·cm × 100 = N·mm<br>N·m × 1000 = N·mm",""],
+["m13","s","Mukavemet","Çekme diyagramında σ<sub>Ak</sub> ve σ<sub>K</sub>?","σ<sub>Ak</sub>: akma sınırı, kalıcı şekil değişiminin başladığı gerilme (belirgin değilse σ<sub>0,2</sub>).<br>σ<sub>K</sub>: diyagramın tepesi, çekme (kopma) mukavemeti.",""],
+["m14","s","Mukavemet","Kesmede en büyük kayma, ortalamanın kaç katı?","Daire 4/3, dikdörtgen 3/2. Bağlantı hesaplarında çoğunlukla ortalama τ = F/A kullanılır.",""],
+
+["k1","s","Kaynak","Köşe dikişinde a nedir? z ile ilişkisi?","a: kökten dikiş üçgeninin hipotenüsüne dik yükseklik (boğaz).<br>a = z·cos45° ≈ 0,7·z; en az 3 mm.",""],
+["k2","s","Kaynak","Alın dikişinde a?","a = t (sac kalınlığı); kalınlıklar farklıysa ince sacınki.",""],
+["k3","s","Kaynak","Dikiş hesap boyu: açık dikiş, kapalı dikiş?","Açık: l = l₁ − 2a (her uçtan krater).<br>Kapalı (çepeçevre): uç yok, tam boy.<br>Uçlar sonradan kesilen parçaya taşınmışsa l = b.",""],
+["k4","s","Kaynak","Kaynak emniyet gerilmesi formülü?","σ<sub>kem</sub> = v₁·v₂·v₃·σ<sub>em</sub><br>σ<sub>em</sub> = σ<sub>Ak</sub>/S (statik); σ<sub>D</sub>/S ya da σ<sub>T</sub>/S (dinamik)",""],
+["k5","s","Kaynak","v₁ nedir? Statikte değeri?","Dikiş faktörü: dikiş şeklinin çentik etkisi.<br>Statikte 1. Dinamikte tablodan: alın 0,42–0,9; köşe 0,22–0,8.",""],
+["k6","s","Kaynak","v₂ değerleri?","Eski: I. kalite 1,0; II. kalite 0,8; III. kalite 0,5.<br>Yeni: 0,5 / 0,8 / 0,9 / 1,0.",""],
+["k7","s","Kaynak","v₃ değerleri (çelik)?","Alın, çekme–basma–eğilme: 1,0<br>Alın, kesme–burulma: 0,8<br>Köşe dikişi, her zorlanma: 0,8",""],
+["k8","s","Kaynak","Statik kaynak mukayese gerilmesi (DIN 18800)?","σ<sub>v</sub> = √(σ⊥² + τ⊥² + τ∥²) ≤ σ<sub>kem</sub>",""],
+["k9","s","Kaynak","σ⊥, τ⊥, τ∥ ne demek?","σ⊥: dikişe dik normal gerilme<br>τ⊥: dikişe dik kayma<br>τ∥: dikiş doğrultusunda kayma",""],
+["k10","s","Kaynak","Eksantrik yüklü dikişte ilk iş?","Kuvveti dikiş grubunun ağırlık merkezine taşı: kuvvet + M = F·L.<br>Moment dikiş düzlemine dik düzlemde → eğilme; dikiş düzleminde → burulma.",""],
+["k11","s","Kaynak","İki düşey paralel köşe dikişi (a, l): eğilmede I ve W?","I = 2·a·l³/12<br>W = I/(l/2)<br>σ⊥ = M/W, τ∥ = F/(2·a·l)",""],
+["k12","s","Kaynak","Halka (çepeçevre) dikişte burulma: I<sub>p</sub> ve τ?","I<sub>p</sub> = π[(d + 2a)⁴ − d⁴]/32<br>τ = M<sub>b</sub>/I<sub>p</sub> · (d + 2a)/2",""],
+["k13","s","Kaynak","Köşebentte iki dikişin kuvvet paylaşımı?","F₁e₁ = F₂e₂ ve F₁ + F₂ = F → F₁ = F·e₂/(e₁ + e₂).<br>Kuvvet çizgisine yakın dikiş daha çok taşır.<br>l<sub>i</sub> = F<sub>i</sub>/(a·σ<sub>kem</sub>) (+2a krater payı)","V2001G1-5 · s. 7"],
+["k14","s","Kaynak","Kesme kuvvetini hangi dikişler taşır?","Yalnız kuvvete paralel dikişler. Ulaşılması güç dikişler hesaba katılmaz.",""],
+["k15","s","Kaynak","0 → F<sub>maks</sub> arası değişen yükte kaynak hesabı?","Yük titreşimli: gerilmeler F<sub>maks</sub> ile; σ<sub>em</sub> = σ<sub>T</sub>/S; v₁ dinamik tablodan.","Çözümlü soru 4.2"],
+["k16","s","Kaynak","Kutu profilin çevresel dikişinde I?","Dikiş, profilin dış yüzüne yatırılmış kare halka: I = (B⁴ − b⁴)/12, B = b + 2a.<br>V2025G1-6: B = 112, b = 100 mm.","V2025G1-6 · s. 83"],
+["k17","s","Kaynak","Halka dikişte moment kolu nereden ölçülür?","Kuvvetin mil eksenine uzaklığından. Çözümlü soru 4.1: 60 + 40/2 = 80 mm.","Çözümlü soru 4.1"],
+
+["kz1","z","Kaynak","Kaynağın avantajları?","<ul><li>Hafif: ek malzeme az, perçin ve cıvata başı yok, bindirme gerekmez</li><li>Düzgün görünüş; sonradan değişiklik kolay</li><li>Mukavemeti yüksek</li><li>Döküm ve dövmeye göre malzeme tasarrufu; az sayıda üretimde model ve kalıp gerekmez</li><li>Büyük yapılar: gemi, kazan, tank</li></ul>",""],
+["kz2","z","Kaynak","Kaynağın dezavantajları?","<ul><li>Kristal yapı değişir; iç gerilme, çekme, çarpılma</li><li>Yüksek ısıl yük; her malzeme kaynak edilmez</li><li>Tavlama ek masraf; dikiş çevresinde korozyon</li><li>Dikiş döküm yapısında; kalite kaynakçıya bağlı</li><li>Çözülemez; kontrol tahribatsız yapılır</li></ul>",""],
+["kz3","z","Kaynak","Hangi çelikler iyi kaynak edilir?","<ul><li>C &lt; %0,22 alaşımsız çelikler: St37-2, St52-3, GS38, GS45</li><li>Si, S, P zorlaştırır; Cu, Ni, Cr, Mo, V zorlaştırmaz</li><li>%10'dan fazla alaşımlıda özel elektrot + ön ısıtma</li><li>St50, St60, St70 ancak ön ısıtmayla</li><li>Dökme demir yalnız tamirde</li></ul>","V2001G1-1 · s. 5"],
+["kz4","z","Kaynak","D/Y: C &gt; %0,3 olan çelikler iyi kaynak edilir.","<b>Yanlış.</b> Karbon arttıkça ısıdan etkilenen bölgede sertleşme ve çatlak oluşur; iyi kaynak için C &lt; %0,22.","V2025G1-1a · s. 84"],
+["kz5","z","Kaynak","D/Y: Kaynağı sınırlı çelikler ön ısıtmayla daha iyi kaynak edilir.","<b>Doğru.</b> Ön ısıtma soğuma hızını düşürür; sertleşme ve çatlama azalır.","V2025G1-1b · s. 84"],
+["kz6","z","Kaynak","D/Y: Aynı taşıma alanında ince-uzun dikiş, kısa-kalın dikişten ucuzdur.","<b>Doğru.</b> Dikiş hacmi ≈ a²·l/2; taşıyan alan a·l aynıyken ince dikişin hacmi (elektrot, işçilik) küçük.","V2025G1-1c · s. 84"],
+["kz7","z","Kaynak","D/Y: Çekmede alın dikişi, bindirme (köşe) dikişinden mukavemetlidir.","<b>Doğru.</b> Alın dikişinde kuvvet akışı düzgün, çentik etkisi küçük; köşe dikişinde kuvvet yön değiştirir, gerilme yığılır.","V2025G1-1d · s. 84"],
+["kz8","z","Kaynak","D/Y: Soğuk şekil değiştirmeyle sertleşmiş çelik kaynağa çok uygundur.","<b>Yanlış.</b> Kaynak ısısı sertleşmiş yapıyı bozar; ısıdan etkilenen bölge gevrekleşir, dayanım düşer.","V2025G1-1e · s. 84"],
+["kz9","z","Kaynak","Kaynak kalitesini ne belirler? Kalite grupları?","Malzeme, hazırlık (ağız, kök), yöntem, elektrot, personel (sertifikalı), kontrol (tahribatsız muayene).<br>I. kalite: tam kontrol, v₂ = 1<br>II. kalite: kısmi kontrol, v₂ = 0,8<br>III. kalite: kontrolsüz, v₂ = 0,5; yük taşıyan yerde kullanılmaz","V2006Y1-4 · s. 20"],
+["kz10","z","Kaynak","İyi kaynak konstrüksiyonu için kurallar?","<ul><li>Dikişleri bir noktada yığma</li><li>Kökü çekmeye değil basıya çalıştır</li><li>V yerine X dikişi, ters taraftan kök dikişi</li><li>Farklı kalınlıkta en az 1:3 eğimle incelt</li><li>Kalınlık yönünde çekmeden kaçın</li><li>Hazır profil kullan; dikiş sırası ve erişimi düşün</li></ul>",""],
+["kz11","z","Kaynak","Kaynak muayene yöntemleri?","Tahribatsız: gözle, penetran sıvı, manyetik parçacık, ultrasonik, X ve γ ışını, infrared termografi.",""],
+["kz12","z","Kaynak","Alın dikişinde ağız açma, kalınlığa göre?","t ≤ 3 mm: I dikişi (ağızsız)<br>3–20 mm: V dikişi<br>12–40 mm: X dikişi; çelikte ağız açısı 60°",""],
+["kz13","z","Kaynak","Kaynak emniyet gerilmesi nasıl bulunur? (sözel)","σ<sub>kem</sub> = v₁·v₂·v₃·σ<sub>em</sub>: ana malzemenin emniyet gerilmesi üç faktörle küçültülür.<br>v₁ dikiş faktörü (statikte 1), v₂ kalite, v₃ gerilme faktörü.<br>σ<sub>em</sub> statikte σ<sub>Ak</sub>/S, dinamikte σ<sub>D</sub>/S ya da σ<sub>T</sub>/S.","V2005Y1-1 · s. 12 (slayttaki v tanımlarıyla)"],
+["kz14","z","Kaynak","Pres kaynağı ile ergitme kaynağı farkı?","Pres: ergime altında, plastik halde ısı ve/veya basınçla; ek metal yok (demirci, difüzyon, sürtünme).<br>Ergitme: ergimiş halde; ek malzeme ana malzemeyle aynı tür (ark, direnç, oksi-gaz, lazer).",""],
+
+["c1","s","Cıvata","Helis açısı α ve görünür sürtünme açısı ρ′?","tan α = P/(π·d₂)<br>tan ρ′ = μ/cos(β/2); metrik vidada β = 60°",""],
+["c2","s","Cıvata","Sıkma ve çözme momenti?","M = F<sub>ön</sub>·[(d₂/2)·tan(α ± ρ′) + μ<sub>A</sub>·D<sub>K</sub>/2]<br>+ sıkma, − çözme. D<sub>K</sub> ≈ 1,4·d (baş ya da somun altı).",""],
+["c3","s","Cıvata","Otoblokaj şartı?","α ≤ ρ′: yük kalkınca vida kendiliğinden geri dönmez. Bağlama vidalarında istenir.",""],
+["c4","s","Cıvata","Vida verimi ve otoblokajlı vidada üst sınır?","η = tan α / tan(α + ρ′)<br>Otoblokajlı vidada η &lt; %50.",""],
+["c5","s","Cıvata","Kalite sınıfı X.Y'den σ<sub>K</sub> ve σ<sub>Ak</sub>? (8.8)","σ<sub>K</sub> = 100·X, σ<sub>Ak</sub> = 10·X·Y [N/mm²]<br>8.8: σ<sub>K</sub> = 800, σ<sub>Ak</sub> = 640 N/mm²",""],
+["c6","s","Cıvata","Gerilme kesiti A<sub>s</sub>?","d<sub>s</sub> = (d₂ + d₃)/2, A<sub>s</sub> = π·d<sub>s</sub>²/4",""],
+["c7","s","Cıvata","Sıkılmış cıvatada σ<sub>ç</sub>, τ<sub>b</sub> ve σ<sub>v</sub>?","σ<sub>ç</sub> = F<sub>ön</sub>/A<sub>s</sub><br>τ<sub>b</sub> = F<sub>ön</sub>·(d₂/2)·tan(α + ρ′) / (π·d<sub>s</sub>³/16)<br>σ<sub>v</sub> = √(σ<sub>ç</sub>² + 3τ<sub>b</sub>²)",""],
+["c8","s","Cıvata","Sürtünme bağlı (enine yüklü) bağlantıda gereken ön gerilme?","F<sub>ön</sub> = S·F/(z·μ); z cıvata sayısı. Enine kuvvet sürtünmeyle taşınır, cıvata kesmeye çalışmaz.",""],
+["c9","s","Cıvata","Diş ezilmesi ve somun yüksekliği?","p = F/(i·π·d₂·H₁) ≤ p<sub>em</sub>; m = i·P<br>i: taşıyan diş sayısı, H₁: diş taşıma derinliği",""],
+["c10","s","Cıvata","Ön gerilme üçgeni: cıvataya ek kuvvet F<sub>z</sub>, parçaların boşalması F<sub>b</sub>?","F<sub>z</sub> = F<sub>iş</sub>·C<sub>z</sub>/(C<sub>z</sub> + C<sub>D</sub>)<br>F<sub>b</sub> = F<sub>iş</sub>·C<sub>D</sub>/(C<sub>z</sub> + C<sub>D</sub>)<br>F<sub>z</sub> + F<sub>b</sub> = F<sub>iş</sub>",""],
+["c11","s","Cıvata","Cıvatadaki en büyük kuvvet ve kalan sıkma kuvveti?","F<sub>maks</sub> = F<sub>ön</sub> + F<sub>z</sub><br>F′<sub>ön</sub> = F<sub>ön</sub> − F<sub>b</sub> &gt; 0 olmalı (bağlantı ayrılmamalı).",""],
+["c12","s","Cıvata","Rijitlik; farklı çaplı bölgeleri olan cıvata?","C = E·A/l<br>Seri bağlı bölgeler: 1/C = Σ 1/C<sub>i</sub>",""],
+["c13","s","Cıvata","Oturma kaybı?","F<sub>o</sub> = δ<sub>o</sub>/(1/C<sub>z</sub> + 1/C<sub>D</sub>); vida dişlerinde δ<sub>o</sub> ≈ 3 µm.<br>Montaj kuvveti − kayıp = F<sub>ön</sub>.",""],
+["c14","s","Cıvata","Cıvatada dinamik (genlik) kontrolü?","σ<sub>g</sub> = (F<sub>z</sub>/2)/A<sub>s</sub> ≤ σ<sub>A</sub>/S (F<sub>z</sub> 0 ↔ maks)<br>Statik için ayrıca F<sub>maks</sub>/A<sub>s</sub> ≤ σ<sub>Ak</sub>/S.",""],
+["c15","s","Cıvata","Önerilen F<sub>ön</sub>/F<sub>iş</sub> oranı?","≥ 2,5; contalı bağlantıda 3,5; sızdırmazlıkta 3…5.",""],
+["c16","s","Cıvata","Cıvatayı esnek yapmak (C<sub>z</sub> küçük) ne kazandırır?","F<sub>z</sub> = F<sub>iş</sub>·C<sub>z</sub>/(C<sub>z</sub> + C<sub>D</sub>) küçülür → ek kuvvet ve genlik azalır, yorulma ömrü artar.<br>Yol: şaftı incelt (uzar cıvata) ya da uzat (burç + uzun cıvata).",""],
+["c17","s","Cıvata","Hareket vidası: somun yüksekliği; diferansiyel ve entegral vida?","m = F·P/(π·d₂·H₁·p<sub>em</sub>)<br>Diferansiyel vidada bir turdaki ilerleme P₁ − P₂, entegralde P₁ + P₂.",""],
+
+["cz1","z","Cıvata","Dinamik yüklü cıvatada hasar nerelerde olur?","Somunun ilk taşıyan dişi ≈ %65<br>Diş çıkışı ≈ %20<br>Baş–gövde geçişi ≈ %15","V2010G1-5 · s. 47 (üç kez + 2025)"],
+["cz2","z","Cıvata","Dinamik yüklü cıvatada hasarı önleme tedbirleri?","<ul><li>Esnek cıvata: uzar cıvata, ince gövde, uzun cıvata, sıkışan burç</li><li>Yüksek ön gerilme</li><li>Yükü dişlere dağıt: asma somun, konik somun, düşük E'li somun</li><li>Çentiği azalt: diş dibini yuvarlat, ovala; baş geçişinde büyük yarıçap</li><li>Eğilmeyi önle: paralel yüzey, küresel pul</li></ul>","V2010G1-5 · s. 47"],
+["cz3","z","Cıvata","Ön gerilme vermenin faydaları?","<ul><li>Sızdırmazlık</li><li>Oturma montajda biter, gevşeme azalır</li><li>Parçalar ayrılmaz ve kaymaz; enine yük sürtünmeyle taşınır</li><li>Yorulma: cıvata işletme yükünün yalnız F<sub>z</sub> kadarını görür</li><li>Gevşemeye karşı emniyet</li></ul>Şart: kalan F′<sub>ön</sub> &gt; 0. Ön gerilme üçgeniyle çiz.","V2005GF-2 · s. 9"],
+["cz4","z","Cıvata","Vida profilleri ve kullanım yerleri?","Bağlama: metrik ISO (60°) genel bağlama; Whitworth (55°) boru vidası.<br>Hareket: trapez (30°) tezgâh mili, kriko, pres; testere dişli tek yönlü büyük yük (mengene); dikdörtgen yüksek verim; yuvarlak kirli ve darbeli ortam (vagon bağlantısı, ampul duyu).","V2006G1-3 · s. 26"],
+["cz5","z","Cıvata","Vida verimini türet; otoblokajlı vidada verim en fazla ne olur?","Bir turda faydalı iş F·h, harcanan iş M·2π = F·(d₂/2)·tan(α + ρ′)·2π; h = π·d₂·tan α →<br>η = tan α / tan(α + ρ′).<br>Otoblokaj α ≤ ρ′; sınırda η<sub>maks</sub> = tan ρ′/tan 2ρ′ = (1 − tan²ρ′)/2 &lt; %50.","V2010G1-2 · s. 52"],
+["cz6","z","Cıvata","Vida dişlerinde yük dağılımı nasıldır, nasıl iyileştirilir?","Cıvata uzar, somun kısalır; hatveler farklılaşır, <b>ilk diş yükün yaklaşık yarısını taşır</b>. Somunu uzatmak işe yaramaz.<br>Çözüm: elastik somun (düşük E'li pirinç, yuva açılmış ya da çekiye çalışan asma somun, konik somun), diş dibini yuvarlatmak, ovalamak.","V2009B2-1 · s. 35 (slayta göre)"],
+["cz7","z","Cıvata","Çözülme emniyetleri: kuvvet bağlı ve şekil bağlı örnekler?","Kuvvet bağlı: yaylı rondela, kontra somun, fiber/plastik halkalı somun, tırtıllı somun.<br>Şekil bağlı: pim, kopilya, kulaklı ya da tırnaklı emniyet sacı, emniyet plakası, tel.<br>En iyi emniyet yüksek ön gerilmedir; emniyet elemanları gevşemeyi yalnız geciktirir.",""],
+["cz8","z","Cıvata","Kontra somunda yükü hangi somun taşır?","Üstteki, daha çok sıkılan somun: cıvata dişinin alt yüzüne dayanır ve çekmeyi o taşır. Bu yüzden en az normal yükseklikte olmalı; iki somun eşit boy alınır.",""],
+["cz9","z","Cıvata","Oturma nedir, nerelerde olur?","Montajdan sonra yüzey pürüzlerinin plastik ezilmeye devam etmesi; ön gerilmeyi azaltır.<br>Yerleri: baş ve somunun dayanma yüzeyleri, yük altındaki dişler, parçaların temas yüzeyleri.<br>Yüksek ön gerilme oturmayı montajda bitirir.",""],
+["cz10","z","Cıvata","Uygun (boşluksuz) cıvatayı kesmeden korumak için?","Kesme halkası, kesme kaması ya da setli birleştirme. Boşluklu cıvatada kuvvet sürtünmeyle iletilir.",""],
+["cz11","z","Cıvata","Ensat kovanı ve Heli-Coil ne işe yarar?","Yumuşak malzemede (dökme demir, plastik, hafif metal, ahşap) dayanıklı vida yuvası; aşınmış iç vidanın tamiri. Heli-Coil telden sarılmış vida burcudur.",""],
+
+["l1","s","Lehim","Boru geçme lehimde eksenel kuvvet: alan ve gerilme?","A = π·d<sub>a</sub>·l<sub>ü</sub>; τ = F/A ≤ τ<sub>em</sub>",""],
+["l2","s","Lehim","Boru geçme lehimde burulma momenti?","Moment çevre kuvvetine çevrilir: F<sub>t</sub> = 2M<sub>t</sub>/d<sub>a</sub><br>τ = 2M<sub>t</sub>/(d<sub>a</sub>·A), A = π·d<sub>a</sub>·l<sub>ü</sub><br>Taşınabilen moment: M = τ<sub>em</sub>·π·d<sub>a</sub>²·l<sub>ü</sub>/2",""],
+["l3","s","Lehim","Bindirme lehiminde alan: tek ve çift bindirme?","Tek: A = l<sub>ü</sub>·b<br>Çift bindirme ya da çift kapak: A = 2·l<sub>ü</sub>·b<br>τ = F/A",""],
+["l4","s","Lehim","Lehimde bindirme uzunluğu ve lehim aralığı?","l<sub>ü</sub> = (3…5)·t<br>Aralık: yumuşak lehimde 0,05–0,2 mm, sertte 0,1–0,25 mm (kapiler doldurma için).",""],
+["l5","s","Lehim","Mile lehimli kol (çözümlü soru 5.1) kalıbı?","A = π·d·b → F<sub>t</sub> = τ<sub>em</sub>·A → M = F<sub>t</sub>·d/2 → F<sub>maks</sub> = M/l<br>l: kuvvetin mil eksenine uzaklığı","Çözümlü soru 5.1"],
+["lz1","z","Lehim","Lehimin esası; kaynaktan farkı?","Parçalar ergimez; lehim onlardan farklı ve daha düşük sıcaklıkta ergiyen bir alaşım. Ergimiş lehim yüzeyi ıslatır, kapiler etkiyle aralığa girer, difüzyonla alaşım oluşturur.<br>İşletme sıcaklığı &lt; lehimin ergime sıcaklığı &lt; parçalarınki.",""],
+["lz2","z","Lehim","Yumuşak ve sert lehim farkı?","Yumuşak: &lt; 450 °C; az zorlanan, düşük sıcaklık (elektronik, teneke); Sn, Zn, Pb alaşımları; τ ≈ 15–50 N/mm².<br>Sert: 450–1150 °C; büyük kuvvet (mil–göbek, boru–flanş, bisiklet gövdesi); pirinç, bakır, gümüş alaşımları; τ ≈ 150–280 N/mm²; 250–300 °C sürekli işletme.",""],
+["lz3","z","Lehim","Lehimin avantajları ve dezavantajları?","Avantaj: farklı malzemeler; az ısı, ince parça; ısıl gerilme ve çarpılma yok; kolay, ucuz, çentiksiz; temiz yüzey; iletkenlik iyi; hassas tolerans gerekmez.<br>Dezavantaj: yüksek sıcaklıkta kullanılmaz; mukavemeti kaynaktan düşük; her zaman ek malzeme gerekir.",""],
+["lz4","z","Lehim","Teleskopik lehimde (burulma) optimum lehim boyu nasıl bulunur?","Lehim ve boru aynı anda sınıra ulaşsın:<br>τ<sub>Lem</sub>·π·d²·l/2 = τ<sub>em</sub>·W<sub>p</sub> → l<sub>opt</sub> = 2·τ<sub>em</sub>·W<sub>p</sub>/(π·d²·τ<sub>Lem</sub>)<br>İnce cidarlı boruda l<sub>opt</sub> ≈ t·τ<sub>em</sub>/τ<sub>Lem</sub>. Daha uzun boy yarar sağlamaz: gerilme uçlarda yığılır.","V2009Y1-1 · s. 40"],
+["lz5","z","Lehim","Lehim bağlantısını şekillendirme kuralları?","Alın lehiminden kaçın; bindirme, kıvırma, en iyisi katlama (şekil bağı da verir). l<sub>ü</sub> = (3…5)t. Aralık sabit ve kapiler. Yüzey temiz ama aşırı parlak değil (10–15 µm).",""],
+
+["y1","s","Yapıştırma","Tek ve çift bindirme yapıştırmada gerilme?","Tek: τ = F/(l<sub>ü</sub>·b) ≤ τ<sub>em</sub><br>Çift: A = 2·l<sub>ü</sub>·b",""],
+["y2","s","Yapıştırma","Optimum bindirme oranı ve uzunluğu?","u = l/t; u<sub>opt</sub> = σ<sub>Ak</sub>/τ<sub>yap</sub>; l = u·t.<br>Önerilen: çelikte 5–7,5; alüminyumda 5–10.","Çözümlü soru 6.2"],
+["y3","s","Yapıştırma","Yapıştırmada emniyet katsayısı neden yüksek?","Hesap ancak mertebe verir (yüzey hazırlığı, sıcaklık, yaşlanma etkiler); föyde S = 10.",""],
+["y4","s","Yapıştırma","Yapıştırılarak kapatılan boru tabanı (çözümlü soru 6.1) kalıbı?","A = π·d·h → h ≥ F/(τ<sub>em</sub>·π·d). Teorik değer çok küçükse imalata uygun en küçük ölçü (ör. 3 mm) seçilir ve yazılır.","Çözümlü soru 6.1"],
+["y5","s","Yapıştırma","Yapıştırılmış mil–göbekte moment ve güç?","M = τ·π·d²·b/2 (b: göbek genişliği)<br>P [kW] = M [N·m]·n [d/dak] / 9550","V2014G1-5 · s. 77"],
+["yz1","z","Yapıştırma","Yapıştırmanın avantajları (örnekleriyle)?","<ul><li>Düzgün yüzey: uçak paneli, kaporta</li><li>Hafif, ince malzeme; kesit delikle zayıflamaz: bal peteği panel</li><li>Titreşim söndürür: fren balatası</li><li>Farklı malzemeler: metal, cam, plastik (otomobil camı)</li><li>Sızdırmazlık; yalıtkan ya da iletken yapılabilir</li><li>Artık ısıl gerilme yok; ucuz, seri üretime uygun</li></ul>","V2010B1-2 · s. 44"],
+["yz2","z","Yapıştırma","Yapıştırmanın dezavantajları?","Sıcaklığa hassas; yüzey hazırlığı ve temizlik şart; konstrüksiyonu zor (soyulma ve çekmeye zayıf); servis ömrü kısa; kalite kontrolü zor; eğitimli personel gerekir.",""],
+["yz3","z","Yapıştırma","Yapıştırıcılar nasıl sınıflandırılır?","Sertleşme davranışına göre: termoset (ısıyla kalıcı sertleşen) ve termoplastik (ısıtılınca yumuşayan).<br>Kimyasal yapıya göre: epoksi, poliester, akrilik ve siyanoakrilat, anaerobik, sıcak eriyen.","V2012B1-4 · s. 61"],
+["yz4","z","Yapıştırma","Yapıştırmanın temel tasarım ilkesi?","Yapışkan düzlemi kuvvet doğrultusunda olmalı ve <b>kaymaya</b> çalışmalı; çekme ve soyma zorlamasından kaçınılmalı. Film ince: 0,1–0,2 mm.",""],
+["yz5","z","Yapıştırma","Yapıştırmada hasar halleri?","Adhezyon: yapıştırıcı yüzeyden ayrılır (kötü yüzey hazırlığı).<br>Kohezyon: tabaka kendi içinde kopar.<br>Ana malzeme hasarı: bağlantı parçadan güçlü.",""],
+["yz6","z","Yapıştırma","Bindirmede gerilme dağılımı nasıldır? Ne yapılır?","Kayma gerilmesi uçlarda tepe yapar, hasar orada başlar; bindirmeyi uzatmak taşımayı orantılı artırmaz.<br>Uçları esnet (eğimli yüzey, pah), uçlarda elastik yapıştırıcı, takviye, kıvırmalı birleştirme.",""],
+["yz7","z","Yapıştırma","Adhezyon ve kohezyon nedir?","Adhezyon: yapıştırıcı ile parça yüzeyi arasındaki bağ.<br>Kohezyon: yapıştırıcının kendi molekülleri arasındaki bağ. İyi bağlantıda kopma yapıştırıcının içinden olur.",""]
+,["ys1", "s", "Yorulma", "Parçanın sürekli mukavemeti nasıl bulunur?", "σ<sub>D,parça</sub> = b<sub>0</sub>·b<sub>1</sub>·σ<sub>D</sub> / β<sub>k</sub><br>b<sub>0</sub> boyut, b<sub>1</sub> yüzey faktörü (≤ 1), β<sub>k</sub> çentik faktörü (≥ 1).", ""]
+,["ys2", "s", "Yorulma", "Ortalama ve genlik gerilmesi?", "σ<sub>m</sub> = (σ<sub>üst</sub> + σ<sub>alt</sub>)/2<br>σ<sub>g</sub> = (σ<sub>üst</sub> − σ<sub>alt</sub>)/2<br>Tam değişken: σ<sub>m</sub> = 0. Titreşimli: σ<sub>alt</sub> = 0.", ""]
+,["ys3", "s", "Yorulma", "Dinamik yükte emniyet nasıl kontrol edilir?", "Parçanın Smith diyagramından o σ<sub>m</sub> için izin verilen genlik σ<sub>D</sub>′ okunur; S = σ<sub>D</sub>′/σ<sub>g</sub> ≥ S<sub>gerekli</sub>.", ""]
+,["yz1", "z", "Yorulma", "Wöhler eğrisi nedir, ne söyler?", "σ<sub>g</sub>–log N eğrisi; özdeş numuneler farklı genliklerde kırılana kadar yüklenir.<br>Eğik kısım: zaman mukavemeti. Yatay kısım: sürekli mukavemet σ<sub>D</sub> (çelikte N<sub>D</sub> ≈ 10⁷; hafif metalde yatay yok, 10⁸).", "V2010G1-3"]
+,["yz2", "z", "Yorulma", "Smith diyagramı nasıl çizilir?", "Eksen σ<sub>m</sub>–σ; 45° doğrusu; σ<sub>m</sub> = 0'da ±σ<sub>D</sub>; σ<sub>T</sub> noktası (alt = 0, σ<sub>m</sub> = σ<sub>T</sub>/2); üst eğri σ<sub>Ak</sub>'da yatay kesilir; alt eğri 45°'ye göre simetrik.", "V2009Y1-3"]
+,["yz3", "z", "Yorulma", "Smith diyagramı nasıl kullanılır?", "Çalışma noktasının σ<sub>m</sub>'sinden düşey çık; üst eğri ile 45° arası izin verilen genlik σ<sub>D</sub>′. σ<sub>m</sub> büyüdükçe genlik küçülür.", "V2009Y1-3"]
+,["yz4", "z", "Yorulma", "Yorulma kırığının görünüşü?", "İki bölge: ilerleme çizgili düzgün yorulma bölgesi + kalan kesitin aniden koptuğu pürüzlü bölge.", ""]
+,["ps1", "s", "Perçin", "Perçinde kesme ve ezilme formülleri?", "τ = F / (z·m·πd²/4)<br>p = F / (z·d·s<sub>min</sub>)<br>m: tesir sayısı (bindirme 1, çift ek lama 2).", ""]
+,["ps2", "s", "Perçin", "Levhada net kesit ve kenar yırtılması?", "σ = F / [(b − z<sub>krit</sub>·d)·s]<br>τ = F / [z·2(e<sub>1</sub> − d/2)·s]", ""]
+,["ps3", "s", "Perçin", "Eksantrik yüklü perçin grubunda en çok yüklenen perçin?", "Doğrudan pay F/z + moment payı F·l·r<sub>i</sub>/Σr²; vektörel topla, en uzak ve payların aynı yöne baktığı perçin.", ""]
+,["pz1", "z", "Perçin", "Perçin bağlantısının hesap kriterleri?", "1) Şaft kesilmesi 2) Delik ezilmesi 3) Levha net kesitte kopma 4) Kenar yırtılması. Kuvvet önce sürtünmeyle; eksantrikte moment payı eklenir.", "V2010B1-4"]
+,["pz2", "z", "Perçin", "Levha perçinden çok zayıfsa?", "Hasar levhada: ezilme belirleyici (z = F/(d·s·p<sub>em,levha</sub>)), net kesit ve kenar mesafesi kontrol; küçük çap, çok perçin.", "V2012B1-5"]
+,["mgs1", "s", "Mil–göbek", "Pres geçmede iletilen moment?", "M<sub>s</sub> = μ·p·π·d²·b/2 ≥ k·M<sub>d</sub>", ""]
+,["mgs2", "s", "Mil–göbek", "Dolu milde gerekli sıkılık ve pürüz kaybı?", "U = 2pd / [E(1 − Q<sub>G</sub>²)], Q<sub>G</sub> = d/D<sub>G</sub><br>ΔU = 0,8(R<sub>zM</sub> + R<sub>zG</sub>); ölçülen sıkılık ≥ U + ΔU.", ""]
+,["mgs3", "s", "Mil–göbek", "Geçmenin en küçük ve en büyük sıkılığı?", "U<sub>min</sub> = ei − ES (moment şartı)<br>U<sub>maks</sub> = es − EI (göbek akmamalı)", ""]
+,["mgs4", "s", "Mil–göbek", "Konik geçmede takma ve sökme kuvveti?", "F<sub>e</sub> = N(sin α/2 + μ cos α/2)<br>F<sub>s</sub> = N(μ cos α/2 − sin α/2)<br>N ≈ p·π·d<sub>m</sub>·b; koniklik C: tan(α/2) = C/2.", ""]
+,["mgs5", "s", "Mil–göbek", "Yarık göbekte cıvata kuvveti?", "k·M<sub>d</sub> = μ·F<sub>N</sub>·d; mafsala göre F<sub>ön</sub>·l<sub>cıvata</sub> = F<sub>N</sub>·l<sub>mil</sub>; p = F<sub>N</sub>/(d·b).", ""]
+,["mgs6", "s", "Mil–göbek", "Feder boyu nasıl bulunur?", "F<sub>t</sub> = 2M<sub>d</sub>/d; p = F<sub>t</sub>/(t<sub>1</sub>·l) milde, F<sub>t</sub>/(t<sub>2</sub>·l) göbekte; τ = F<sub>t</sub>/(b·l). Büyük boy alınır.", ""]
+,["mgz1", "z", "Mil–göbek", "Mil–göbek bağlantıları nasıl sınıflandırılır?", "Kuvvet bağlı (pres, konik, sıkma geçme, oyuk kama) · Şekil bağlı (feder, profilli mil, pim) · Malzeme bağlı (yapıştırma, lehim, kaynak). Yuvalı kama karışık (~1/3 sürtünme).", ""]
+,["mgz2", "z", "Mil–göbek", "Konik geçmede otoblokaj şartı?", "F<sub>s</sub> > 0 → tan(α/2) < μ, yani α/2 < ρ. Göbek kendiliğinden çıkmaz.", "V2009GF-3"]
+,["mgz3", "z", "Mil–göbek", "Sürtünme korozyonu nedir, tedbiri?", "Göbek kenarında mil eğilip burulurken mikro kayma → oksit tozu, çukur → çentik, sürekli mukavemet ve sıkılık düşer. Tedbir: esnek göbek kenarı, göbek altında kalın mil, yeterli sıkılık, yüzey sertleştirme, MoS₂.", "V2005GF-4"]
+,["mgz4", "z", "Mil–göbek", "Enine pres geçme nedir, üstünlüğü?", "Göbek ısıtılır ya da mil soğutulur, kuvvetsiz geçer. Pürüzler ezilmez, aynı sıkılıkla daha büyük moment.", "V2001G1-2"]
+,["mgz5", "z", "Mil–göbek", "Oyuk kama nasıl çalışır?", "Kanal yalnız göbekte, kama altı içbükey, üstü 1:100, çakılır; moment yalnız sürtünmeyle; mil zayıflamaz; küçük, darbesiz moment.", "V2009GF-1"]
+,["mgz6", "z", "Mil–göbek", "Profilli mil türleri?", "Düz yanlı kamalı, evolvent dişli, kertik dişli, poligon. Şekil bağı; moment çevreye dağılır, göbek kayabilir.", "V2009GF-2"]
+,["mgz7", "z", "Mil–göbek", "Basınçlı yağ yöntemi?", "Kanal + çevresel oluk, 1000–2500 bar yağ; göbek genişler, μ düşer; büyük sıkılıklı geçmeler bozulmadan takılır, sökülür.", "V2005Y2-1"]
+,["mgz8", "z", "Mil–göbek", "Boyuna pres geçmede çakma kuvveti nasıl değişir?", "Giriş boyuyla doğrusal artar (μ·p·π·d·x); duruşta kalkışta sıçrama; sonda μ·p·π·d·b. Tam taşıma ~2 gün oturmadan sonra (hemen sonra ≈ %70).", "V2006Y1-3"]
+,["pis1", "s", "Pim–perno", "Perno çapı nasıl bulunur?", "M = F(b + b<sub>1</sub>)/4; σ = M/(πd³/32) ≤ σ<sub>em</sub> → d. Kontrol: τ = F/(2·πd²/4), p<sub>göz</sub> = F/(b·d), p<sub>çatal</sub> = F/(2b<sub>1</sub>·d).", ""]
+,["pis2", "s", "Pim–perno", "Eğilmeye çalışan pimde en büyük yüzey basıncı?", "p<sub>maks</sub> = F(4 + 6h/t)/(d·t)<br>h: kuvvetin yüksekliği, t: gömülme derinliği (t/d = 4…5).", ""]
+,["piz1", "z", "Pim–perno", "Eğilmeye çalışan pimde ne kontrol edilir?", "Pimde eğilme, pimde kesme, gömülü kısımda yüzey basıncı (doğrusal dağılım), parçada basınç.", "V2009GF-4"]
+,["piz2", "z", "Pim–perno", "Pim türleri ve kullanımı?", "Silindirik (merkezleme), konik 1:50 (tekrar sökülebilir merkezleme), gergi (yaylı) pim, çentikli pim. Merkezleme, küçük moment, mafsal, yay ucu.", ""]
+,["mz1", "z", "Mukavemet", "Hasar hipotezleri ve seçimi?", "En büyük normal (gevrek), Tresca √(σ²+4τ²) (sünek, emniyetli), von Mises √(σ²+3τ²) (sünek, en uyumlu), Coulomb–Mohr (çekme ≠ basma). Seçim: sünek/gevrek, emniyet düzeyi.", "V2014G1-1"]
+,["mz2", "z", "Mukavemet", "Şekillendirme faktörleri (5 grup)?", "İşlev ve dayanım · ölçü ve görünüş · imalat ve maliyet · çalışma (sürtünme, yağlama, aşınma, gürültü, termal) · ömür (korozyon, bakım).", "V2006G1-1"]
+];
+/* @@KARTLAR-SON@@ */
+const KEY='mak301-kartlar-v1';
+let mem={};try{mem=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){mem={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+let deck='all',topics=new Set(),weak=false,queue=[],pos=0,flipped=false,known=0,missed=[],total=0;
+const $=id=>document.getElementById(id);
+const avail=T.filter(t=>C.some(c=>c[2]===t));
+const pool=()=>C.filter(c=>(deck==='all'||c[1]===deck)&&(topics.size===0||topics.has(c[2]))&&(!weak||(mem[c[0]]&&mem[c[0]][0]===0)));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const drawChips=()=>{
+ const n=t=>C.filter(c=>c[2]===t&&(deck==='all'||c[1]===deck)).length;
+ const w=C.filter(c=>mem[c[0]]&&mem[c[0]][0]===0).length;
+ $('chips').innerHTML=avail.map(t=>'<button type="button" class="chip" data-t="'+t+'" aria-pressed="'+topics.has(t)+'">'+t+'<span class="n">'+n(t)+'</span></button>').join('')+'<button type="button" class="chip weak" id="weakBtn" aria-pressed="'+weak+'">Bilemediklerim<span class="n">'+w+'</span></button>';
+};
+const start=list=>{queue=shuffle(list.slice());pos=0;flipped=false;known=0;missed=[];total=queue.length;render();exportTsv()};
+const render=()=>{
+ const a=$('area');
+ $('prog').style.width=(total?Math.round(known/total*100):0)+'%';
+ $('stat').textContent=total?(known+' / '+total+' bildin'+(missed.length?' · '+missed.length+' tekrar':'')):'kart yok';
+ if(!total){a.innerHTML='<div class="done"><h2>Bu seçimde kart yok</h2><p>Konu ya da deste seçimini değiştir.</p></div>';return}
+ if(pos>=queue.length){
+  const m=[...new Set(missed)];
+  a.innerHTML='<div class="done"><h2>Tur bitti</h2><p>'+total+' kartın hepsini bildin'+(m.length?'; '+m.length+' kartı en az bir kez bilemedin.':'.')+'</p><div class="row">'+(m.length?'<button type="button" id="again">Bilemediklerimi tekrar et</button>':'')+'<button type="button" class="alt" id="fresh">Yeni tur</button></div></div>';
+  const ag=$('again');if(ag)ag.onclick=()=>start(C.filter(c=>m.includes(c[0])));
+  $('fresh').onclick=()=>start(pool());return}
+ const c=queue[pos];
+ const kind=c[1]==='s'?'Sayısal':'Sözel';
+ a.innerHTML='<div class="card'+(flipped?' back':'')+'" id="card" tabindex="0" role="button" aria-label="Kartı çevir"><div class="meta"><span><b>'+c[2]+'</b> · '+kind+'</span><span>'+(pos+1)+' / '+queue.length+'</span></div>'+(flipped?'<div class="q">'+c[3]+'</div><div class="side">Cevap</div><div class="txt">'+c[4]+'</div>':'<div class="side">Soru</div><div class="txt">'+c[3]+'</div>')+(c[5]?'<div class="src">'+c[5]+'</div>':'')+'</div>'+(flipped?'<div class="btns" style="margin-top:12px"><button type="button" class="b-no" id="no">Bilemedim</button><button type="button" class="b-ok" id="ok">Bildim</button></div>':'<button type="button" class="show" id="flip" style="margin-top:12px">Cevabı gör</button>');
+ $('card').onclick=flip;
+ const f=$('flip');if(f)f.onclick=flip;
+ const o=$('ok');if(o)o.onclick=()=>answer(true);
+ const n=$('no');if(n)n.onclick=()=>answer(false);
+};
+const flip=()=>{flipped=!flipped;render()};
+const answer=ok=>{
+ const c=queue[pos];const m=mem[c[0]]||[0,0];
+ if(ok){mem[c[0]]=[Math.min(5,m[0]+1),m[1]+1];known++;pos++}
+ else{mem[c[0]]=[0,m[1]+1];missed.push(c[0]);queue.splice(pos,1);queue.splice(Math.min(pos+3,queue.length),0,c)}
+ save();flipped=false;render();drawChips();
+};
+const plain=h=>h.replace(/<li>/g,'• ').replace(/<\/li>/g,'; ').replace(/<br\s*\/?>/g,' / ').replace(/<sub>(.*?)<\/sub>/g,'_$1').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').replace(/;\s*$/,'').trim();
+const exportTsv=()=>{$('tsv').value=pool().map(c=>plain(c[3])+'\t'+plain(c[4])).join('\n')};
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;deck=b.dataset.deck;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawChips();start(pool())});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='weakBtn'){weak=!weak}else{const t=b.dataset.t;topics.has(t)?topics.delete(t):topics.add(t)}drawChips();start(pool())});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;if(e.key===' '||e.key==='Enter'){if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&e.key==='Enter')return;e.preventDefault();if(pos<queue.length)flip()}else if(flipped&&(e.key==='ArrowRight'||e.key==='2')){answer(true)}else if(flipped&&(e.key==='ArrowLeft'||e.key==='1')){answer(false)}});
+$('copyBtn').addEventListener('click',async()=>{exportTsv();const v=$('tsv').value;try{await navigator.clipboard.writeText(v);$('copyMsg').textContent=pool().length+' kart kopyalandı.'}catch(err){$('copyMsg').textContent='Kopyalanamadı; aşağıdaki metni seçip kopyala.';document.querySelector('details').open=true;$('tsv').select()}});
+drawChips();start(pool());
+}
+</script>
