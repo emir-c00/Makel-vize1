@@ -1,0 +1,658 @@
+<title>MAK301 Kaynak Atlası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and exact
+   IDEA teknik resim paftası: mürekkep çizgi, ölçü okları, taranmış kesit, her şeklin altında sembol cetveli
+   PICTURE en üstte "mukavemet araçları → konular" kullanım haritası; her bölümde mekanizmanın çizimi
+   COLOUR beyaz kâğıt, lacivert mürekkep, turuncu-kırmızı kuvvet, mavi gerilme, amber kaynak
+   TYPE IBM Plex Sans 700 + IBM Plex Sans
+   LAYOUT başlık + harita üstte; bölümlerde metin ve şekil yan yana, telefonda alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1522);
+--paper:light-dark(#f3f5f9,#172033);
+--ink:light-dark(#14213d,#e8edf6);
+--muted:light-dark(#566079,#a9b3c7);
+--line:light-dark(#d6dce7,#2c3a55);
+--force:light-dark(#d9480f,#ff8f57);
+--stress:light-dark(#1b63d4,#74adff);
+--stressf:light-dark(rgba(27,99,212,.16),rgba(116,173,255,.24));
+--stressf2:light-dark(rgba(217,72,15,.14),rgba(255,143,87,.22));
+--weld:light-dark(#f4b41f,#d99a14);
+--part:light-dark(#dfe5ef,#2b3956);
+--ok:light-dark(#1f7a36,#6ad68a);
+--chip:light-dark(#eef2f8,#1d2a42)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 14px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--muted);max-width:70ch;margin:0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+nav.toc a:hover{outline:1.5px solid var(--ink)}
+section.topic{padding-block:40px 28px;border-bottom:1px solid var(--line);scroll-margin-top:56px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:21px;line-height:1.25;margin:34px 0 10px}
+h4{font-size:17px;margin:18px 0 6px}
+p{margin:8px 0;max-width:72ch}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.callout{background:var(--paper);border-radius:12px;padding:14px 16px}
+.callout>b:first-child{display:block;margin-bottom:4px;font-size:15px}
+.callout.use{border-left:4px solid var(--stress)}
+.callout.like{border-left:4px solid var(--weld)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.fig{background:var(--paper);border-radius:12px;padding:12px 12px 14px;margin:12px 0}
+.fig svg{display:block;width:100%;height:auto;max-height:420px}
+.fig .cap{font-size:14px;color:var(--muted);margin:6px 4px 0}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.panels>div{background:var(--bg);border-radius:10px;padding:8px}
+.pcap{text-align:center;font-size:15px;margin-top:2px}
+.legend{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;margin:12px 4px 0;font-size:14.5px;line-height:1.45}
+.legend dt{font-weight:600;white-space:nowrap}
+.legend dd{margin:0}
+.legend::before{content:"Şekildeki semboller";grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.formula{border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--bg)}
+.formula .eq{overflow-x:auto;font-size:18px;padding-block:2px}
+.formula .sym{font-size:14px;color:var(--muted);margin-top:4px}
+.recipe{counter-reset:s;list-style:none;padding:0;margin:0}
+.recipe li{counter-increment:s;position:relative;padding:9px 0 9px 42px;border-top:1px solid var(--line)}
+.recipe li::before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.traps{padding-left:20px;margin:6px 0}
+.traps li{margin:6px 0}
+.traps li::marker{color:var(--force)}
+.ex{background:var(--paper);border-radius:12px;padding:14px 16px;margin:12px 0}
+.ex .step{margin:8px 0}
+.ex .step b{color:var(--muted);font-weight:600}
+.res{font-weight:700;color:var(--ok)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.q b{display:block;font-size:15px}
+.q .fix{color:var(--force);font-size:13.5px;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13.5px}
+.map td{min-width:150px}
+.map td:first-child,.map th:first-child{min-width:160px;position:sticky;left:0;background:var(--bg);z-index:1}
+.map .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--stress)}
+.map .no{color:var(--line)}
+.mapwrap{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14.5px}
+.track{position:relative;height:22px;background:var(--chip);border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--stress)}
+.fill.w{background:var(--weld)}
+.limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ok)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+.chain{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:8px 0 6px}
+.chain span{background:var(--chip);border-radius:8px;padding:6px 10px;font-size:14.5px}
+.chain i{font-style:normal;color:var(--muted)}
+.chain span.k{background:var(--ink);color:var(--bg)}
+.next{background:var(--paper);border-radius:12px;padding:12px 16px;margin:18px 0 0;font-size:15px}
+svg text{font:14px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.panels svg text{stroke:var(--bg)}
+svg .sb{font-size:10.5px}
+svg .small{font-size:12.5px;fill:var(--muted)}
+svg .tf{fill:var(--force);font-weight:700}
+svg .ts{fill:var(--stress);font-weight:700}
+svg .tok{fill:var(--ok);font-weight:600}
+.p{fill:var(--part);stroke:var(--ink);stroke-width:1.5}
+.w{fill:var(--weld);stroke:var(--ink);stroke-width:1.2}
+.hatch{fill:url(#hatch);stroke:var(--ink);stroke-width:1.2}
+.crater{fill:url(#hatchW);stroke:var(--ink);stroke-width:1}
+.f{stroke:var(--force);stroke-width:2.6;fill:none;marker-end:url(#aF)}
+.fm{stroke:var(--force);stroke-width:2.4;fill:none;marker-end:url(#aF)}
+.sa{stroke:var(--stress);stroke-width:2;fill:none;marker-end:url(#aS)}
+.s{fill:var(--stressf);stroke:var(--stress);stroke-width:1.5}
+.s2{fill:var(--stressf2);stroke:var(--force);stroke-width:1.5}
+.d{stroke:var(--muted);stroke-width:1.2;fill:none;marker-start:url(#aD);marker-end:url(#aD)}
+.ext{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.cut{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 4}
+.na{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:8 4}
+.ax{stroke:var(--ink);stroke-width:1.4;fill:none;marker-end:url(#aD)}
+.curve{stroke:var(--ink);stroke-width:2.6;fill:none}
+.guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.emline{stroke:var(--ok);stroke-width:2;stroke-dasharray:7 4}
+.big{stroke:var(--ink);stroke-width:3;fill:none;marker-end:url(#aD)}
+.mkF{fill:var(--force)}.mkS{fill:var(--stress)}.mkD{fill:var(--muted)}
+.hb{fill:var(--part)}.hl{stroke:var(--muted);stroke-width:1.3}.hw{fill:var(--weld)}.hl2{stroke:var(--ink);stroke-width:1.2}
+.gbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.gpanel[hidden]{display:none}
+.fig svg.mw{max-width:600px;margin-inline:auto}
+.gpanel{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.ghead{display:flex;gap:8px;align-items:center}
+.ghead input{flex:1;font:16px "IBM Plex Sans",system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ghead button{border:0;background:var(--chip);color:var(--ink);border-radius:10px;padding:11px 14px;font:600 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.glist{overflow-y:auto;margin-top:12px;display:grid;gap:2px}
+.gi{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.gi .gs{font-weight:700;font-size:16px}
+.gi .gt{color:var(--muted);font-size:13px}
+@media(max-width:760px){.two,.intro{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .lab{grid-column:1/-1}.legend{grid-template-columns:max-content minmax(0,1fr);gap:4px 10px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* ---- Sorular ---- */
+[hidden]{display:none!important}
+.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.qprog{font-weight:600}
+.qtools button,.qctl button{font:600 14.5px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:999px;padding:9px 15px;cursor:pointer;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);min-height:40px}
+.qctl button.pri{background:var(--ink);color:var(--bg)}
+.qctl button:disabled{opacity:.45;cursor:default}
+.qctl button:focus-visible,.qtools button:focus-visible{outline:2px solid var(--stress);outline-offset:2px}
+.qjump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.qjump a{text-decoration:none;color:var(--ink);background:var(--chip);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.qjump a span{color:var(--muted);font-weight:400;margin-left:2px}
+.qtopic{scroll-margin-top:60px}
+.qtopic>h3{margin-top:40px}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;margin:14px 0;scroll-margin-top:64px}
+.qcard.is-done{border-color:var(--ok)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.qid{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.qmeta{color:var(--muted);font-size:14px}
+.tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--chip);white-space:nowrap}
+.tag.den{background:var(--stressf2);color:var(--force)}
+.tag.ek{color:var(--muted)}
+.done{margin-left:auto;display:inline-flex;gap:7px;align-items:center;font-size:14.5px;font-weight:600;cursor:pointer;user-select:none}
+.done input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.qtext{max-width:78ch;margin:10px 0;overflow-x:auto}
+.qfig{margin:10px 0;background:var(--paper);border-radius:12px;padding:10px;max-width:620px;isolation:isolate}
+.qfig img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+:root[data-theme=dark] .qfig img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qfig img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
+.qctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.hint{background:var(--paper);border-left:4px solid var(--weld);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px;max-width:78ch;overflow-x:auto}
+.hint::before{content:"İpucu";display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.sol{list-style:none;counter-reset:st;padding:0;margin:6px 0 0;max-width:86ch}
+.sol li{counter-increment:st;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);overflow-x:auto}
+.sol li::before{content:counter(st);position:absolute;left:0;top:10px;width:27px;height:27px;border-radius:50%;background:var(--chip);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13.5px}
+.sol li>b:first-child{margin-right:3px}
+.sol li.res::before{content:"✓";background:var(--ok);color:var(--bg)}
+.qnote{font-size:14px;color:var(--force);background:var(--stressf2);border-radius:10px;padding:9px 12px;margin:10px 0 0;max-width:86ch;overflow-x:auto}
+.qnote::before{content:"Not: ";font-weight:700}
+@media(max-width:520px){.qcard{padding:14px 12px 12px}.sol li{padding-left:34px}.sol li::before{width:24px;height:24px;font-size:12.5px}.qctl button{padding:8px 12px}}
+main a{color:var(--stress)}
+.q a.qlink{font-weight:600;color:var(--stress);margin-left:8px;white-space:nowrap;text-decoration:none;font-size:14px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="aF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkF"/></marker>
+<marker id="aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkS"/></marker>
+<marker id="aD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="mkD"/></marker>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hb"/><line x1="0" y1="0" x2="0" y2="8" class="hl"/></pattern>
+<pattern id="hatchW" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hw"/><line x1="0" y1="0" x2="0" y2="6" class="hl2"/></pattern>
+</defs>
+</svg>
+
+
+<style>
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:12px 0}
+.tree .node{background:var(--paper);border-radius:12px;padding:12px 14px;border-top:4px solid var(--weld)}
+.tree .node.b{border-top-color:var(--stress)}
+.tree .node h4{margin:0 0 4px}
+.tree .ex2{font-size:14.5px;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.cmp>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.cmp b{display:block;font-size:15px}
+.pcap small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+@media(max-width:760px){.tree{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top wrap">
+<h1>MAK301 Kaynak Atlası</h1>
+<p class="lead">Kaynak bölümünde takıldığın yerlerin şekilli anlatımı: köşebent bağlantısı gerçekte nasıl duruyor, σ⊥ ve τ∥ ne demek, muylu sorusunun çizimi, dikiş ve birleştirme şekilleri, kaynak yöntemleri. Her şeklin altında sembollerin anlamı yazıyor.</p>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="wrap">
+<a href="#kosebent">Köşebent</a>
+<a href="#gerilme">σ⊥, τ⊥, τ∥</a>
+<a href="#muylu">Muylu sorusu</a>
+<a href="#sekiller">Dikiş şekilleri</a>
+<a href="#yontem">Kaynak yöntemleri</a>
+</div></nav>
+
+<main>
+<!-- ============ KÖŞEBENT ============ -->
+<section class="topic wrap" id="kosebent">
+<h2>Köşebent bağlantısı gerçekte nasıl duruyor?</h2>
+<p><b>Köşebent</b>, kesiti L harfi gibi olan çelik çubuktur (L profil). Çatı makaslarında, köprülerde ve vinç kollarında çubuklar, düğüm noktasındaki <b>bağlantı sacına</b> böyle kaynatılır: köşebentin bir kanadı sacın üstüne yatırılır, iki kenarı boyunca birer köşe dikişi çekilir. Kitaptaki şekil bu bağlantının <b>üstten görünüşü</b>; aşağıda aynı bağlantıyı üç boyutlu ve kesit olarak görüyorsun.</p>
+
+<div class="fig">
+<div class="panels">
+<div><svg viewBox="0 0 480 272" role="img" aria-label="Üç boyutlu görünüş: köşebent bağlantı sacının üstüne yatırılmış; önde kısa uç dikişi, arkada uzun sırt dikişi; kuvvet ağırlık merkezi çizgisi boyunca çekiyor">
+<polygon class="hatch" points="175.0,30.0 287.6,95.0 149.0,175.0 36.4,110.0"/>
+<polygon class="p" points="287.6,95.0 149.0,175.0 149.0,185.0 287.6,105.0"/>
+<polygon class="p" points="36.4,110.0 149.0,175.0 149.0,185.0 36.4,120.0"/>
+<polygon class="p" points="183.7,5.0 400.2,130.0 392.4,134.5 175.9,9.5"/>
+<polygon class="p" style="fill:var(--chip)" points="175.9,70.5 392.4,195.5 392.4,134.5 175.9,9.5"/>
+<polygon class="p" style="fill:var(--line)" points="400.2,191.0 392.4,195.5 392.4,134.5 400.2,130.0"/>
+<polygon class="p" points="175.9,70.5 392.4,195.5 339.5,226.0 123.0,101.0"/>
+<polygon class="p" style="fill:var(--chip)" points="123.0,110.0 339.5,235.0 339.5,226.0 123.0,101.0"/>
+<polygon class="p" style="fill:var(--line)" points="400.2,200.0 339.5,235.0 339.5,226.0 400.2,191.0"/>
+<polygon class="w" points="174.1,132.5 192.3,143.0 186.3,153.5 168.1,143.0"/>
+<polygon class="w" points="192.3,143.0 186.3,153.5 192.3,150.0"/>
+<polygon class="w" style="opacity:.75;stroke-dasharray:4 3" points="207.9,82.0 252.9,108.0 259.0,111.5 214.0,85.5"/>
+<line class="na" x1="252.9" y1="115.0" x2="408.8" y2="205.0"/>
+<line class="f" x1="408.8" y1="205.0" x2="452" y2="230"/>
+<text class="tf" x="446" y="214">F</text>
+<line class="ext" x1="96" y1="196" x2="174" y2="150"/>
+<text x="10" y="212" class="small">uç dikişi l₁: kısa, önde</text>
+<line class="ext" x1="262" y1="34" x2="238" y2="94"/>
+<text x="250" y="28" class="small">sırt dikişi l₂: uzun, dik kanadın arkasında</text>
+<text x="62" y="98" class="small">bağlantı sacı</text>
+<text x="300" y="262" class="small" text-anchor="middle">köşebent L70×9</text>
+<text x="404" y="186" class="small" text-anchor="end">ağırlık merkezi çizgisi</text>
+</svg><div class="pcap"><b>Üç boyutlu</b><small>Kesikli sarı şerit, dik kanadın arkasında kalan sırt dikişi.</small></div></div>
+<div><svg viewBox="0 0 360 250" role="img" aria-label="Kesit: sacın üstünde yatan L profil; ağırlık merkezi S sırta 20 mm, uca 50 mm uzakta; iki köşe dikişi">
+<rect class="hatch" x="20" y="175" width="320" height="22"/>
+<path class="hatch" d="M60,175 L214,175 L214,155.2 L79.8,155.2 L79.8,21 L60,21 Z"/>
+<polygon class="w" points="60,175 60,160 45,175"/>
+<polygon class="w" points="214,175 214,162 227,175"/>
+<circle cx="104" cy="131" r="10" style="fill:var(--bg);stroke:var(--force);stroke-width:2.2"/>
+<circle cx="104" cy="131" r="3.2" style="fill:var(--force)"/>
+<text class="tf" x="120" y="128">S</text>
+<text class="small" x="120" y="144">F buradan geçer, sayfadan dışarı</text>
+<line class="ext" x1="60" y1="198" x2="60" y2="224"/><line class="ext" x1="104" y1="142" x2="104" y2="224"/><line class="ext" x1="214" y1="198" x2="214" y2="224"/>
+<line class="d" x1="60" y1="216" x2="104" y2="216"/><line class="d" x1="104" y1="216" x2="214" y2="216"/>
+<text x="82" y="242" text-anchor="middle">e₂ = 20</text>
+<text x="159" y="242" text-anchor="middle">e₁ = 50</text>
+<text class="small" x="88" y="44">dik kanat</text>
+<text class="small" x="140" y="168" style="font-size:11.5px">yatay kanat</text>
+<text class="small" x="8" y="152">sırt</text>
+<text class="small" x="230" y="160">uç</text>
+<text class="small" x="262" y="191">sac</text>
+</svg><div class="pcap"><b>Kesit</b> (kuvvet doğrultusuna dik)<small>Malzeme köşede toplandığı için S sırta yakın.</small></div></div>
+</div>
+<dl class="legend">
+<dt>L70×9</dt><dd>Kanatları 70 mm, kalınlığı 9 mm köşebent (V2001G1-5)</dd>
+<dt>sırt</dt><dd>Köşebentin iki kanadının birleştiği köşe tarafı; buradaki dikiş \(l_2\)</dd>
+<dt>uç</dt><dd>Yatay kanadın serbest kenarı; buradaki dikiş \(l_1\)</dd>
+<dt>S</dt><dd>Köşebent kesitinin ağırlık merkezi; çubuk kuvveti \(F\) buradan geçer</dd>
+<dt>\(e_2,\ e_1\)</dt><dd>Sırt ve uç dikişinin S'den geçen çizgiye uzaklığı; L70×9'da yaklaşık 20 ve 50 mm</dd>
+<dt>\(F\)</dt><dd>Çubuğun çektiği kuvvet; kitaptaki şekilde sağa doğru ok</dd>
+</dl>
+</div>
+
+<div class="two">
+<div>
+<h3>Neden asimetrik?</h3>
+<ol class="recipe">
+<li>Çubuk kuvveti köşebentin ağırlık merkezi S'den geçer. L kesitte malzeme köşede toplandığı için S sırta yakındır: sırttan 20, uçtan 50 mm.</li>
+<li>İki dikiş bu kuvveti paylaşır. Bağlantı dönmesin diye S'ye göre momentleri eşit olmalı: \(F_1\cdot 50 = F_2\cdot 20\).</li>
+<li>S'ye yakın olan sırt dikişi daha çok taşır: \(F_2 = 2{,}5\,F_1\). Kalınlık \(a\) aynı olduğundan boyu da 2,5 kat olur: \(l_2 \approx 52\), \(l_1 \approx 21\) mm.</li>
+<li>İki dikişi eşit boyda çekersen dikiş grubunun ortası S'yi tutmaz; ek bir moment doğar ve sırt dikişi aşırı yüklenir.</li>
+</ol>
+</div>
+<div>
+<div class="callout like"><b>Benzetme</b>İki kişi bir sırığı omuzluyor, kova birine yakın asılı. Kovaya yakın olan daha çok taşır, çünkü momentler denk olmalı. Kova S, iki omuz iki dikiş: S'ye yakın dikiş (sırt) yükün büyük kısmını alır, o yüzden uzun çekilir.</div>
+<div class="formula"><div class="eq">\[F_1 = F\,\frac{e_2}{e_1+e_2} \qquad F_2 = F\,\frac{e_1}{e_1+e_2} \qquad l_i = \frac{F_i}{a\,\sigma_{kem}}\]</div><div class="sym">Kitaptaki şekilde üstteki kısa şerit uç dikişi (\(l_1\)), alttaki uzun şerit sırt dikişi (\(l_2\)). Kesikli çizgi S'den geçiyor.</div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ GERİLMELER ============ -->
+<section class="topic wrap" id="gerilme">
+<h2>σ⊥, τ⊥, τ∥ ne demek, σ⊥ neden ihmal edilmez?</h2>
+<p>Hesapta dikişi \(a\) kalınlığında, \(l\) boyunda bir şerit kabul edip bağlantı düzlemine yatırırsın. Şeridin üzerinde üç yönde gerilme olabilir. İşaretler <b>dikiş çizgisine göre</b> okunur: ⊥ "dikişe dik", ∥ "dikiş boyunca".</p>
+<div class="fig">
+<div class="panels">
+<div><svg viewBox="0 0 300 200" role="img" aria-label="Yatırılmış dikiş şeridi üzerinde üç gerilme yönü">
+<rect class="w" x="40" y="74" width="220" height="44" rx="4"/>
+<line class="sa" x1="110" y1="96" x2="200" y2="96"/>
+<text class="ts" x="150" y="88" text-anchor="middle">τ∥</text>
+<line class="sa" x1="234" y1="112" x2="234" y2="40"/>
+<text class="ts" x="242" y="50">τ⊥</text>
+<circle cx="70" cy="96" r="11" style="fill:var(--bg);stroke:var(--stress);stroke-width:2.2"/>
+<circle cx="70" cy="96" r="3.4" style="fill:var(--stress)"/>
+<text class="ts" x="54" y="62">σ⊥</text>
+<line class="d" x1="40" y1="140" x2="260" y2="140"/><text x="150" y="160" text-anchor="middle">l: dikiş boyu</text>
+<line class="d" x1="24" y1="74" x2="24" y2="118"/><text x="10" y="100">a</text>
+<text class="small" x="150" y="188" text-anchor="middle">⊙ = kâğıttan dışarı, şerit düzlemine dik</text>
+</svg><div class="pcap"><b>Dikiş şeridi</b> (yatırılmış)</div></div>
+<div><svg viewBox="0 0 300 200" role="img" aria-label="Benzetme: kutuya yapışmış bant; yukarı soymak sigma dik, boyuna kaydırmak tau paralel, yana kaydırmak tau dik">
+<polygon class="p" points="20,120 150,70 280,120 150,170"/>
+<polygon class="w" points="80,125 180,86 196,95 96,134"/>
+<path class="w" d="M180,86 C196,72 204,58 202,40 L216,46 C220,64 210,82 196,95 Z"/>
+<line class="sa" x1="209" y1="44" x2="216" y2="14"/>
+<text class="ts" x="222" y="24">σ⊥: soy</text>
+<line class="sa" x1="118" y1="112" x2="156" y2="97"/>
+<text class="ts" x="98" y="88">τ∥: boyuna kaydır</text>
+<line class="sa" x1="132" y1="124" x2="150" y2="150"/>
+<text class="ts" x="156" y="160">τ⊥: yana kaydır</text>
+<text class="small" x="150" y="192" text-anchor="middle">kutuya yapışmış koli bandı</text>
+</svg><div class="pcap"><b>Benzetme</b>: koli bandı</div></div>
+</div>
+<dl class="legend">
+<dt>\(\sigma_\perp\)</dt><dd>Şerit düzlemine dik normal gerilme: dikişi parçadan ayırmaya, soymaya çalışır. Eğilme ve dikişe dik çekme bunu yaratır</dd>
+<dt>\(\tau_\parallel\)</dt><dd>Dikiş boyunca kayma: kuvvet dikişe paralelse oluşur</dd>
+<dt>\(\tau_\perp\)</dt><dd>Şerit düzleminde ama dikişe dik kayma: kuvvet dikişe dik ve şerit düzlemindeyse oluşur</dd>
+<dt>\(a,\ l\)</dt><dd>Dikiş kalınlığı ve boyu; şeridin alanı \(a\cdot l\)</dd>
+</dl>
+</div>
+
+<h3>Kitaptaki formül kutusu satır satır</h3>
+<p>Konsol: duvara iki düşey köşe dikişiyle kaynaklı bir levha, ucunda aşağı doğru \(F\), dikişe uzaklığı \(L\).</p>
+<ol class="recipe">
+<li>\(I = 2\cdot\dfrac{a\,l^3}{12}\): her dikiş şeridi \(a\) genişliğinde, \(l\) yüksekliğinde bir dikdörtgen. Dikdörtgenin atalet momenti \(b\,h^3/12\); burada \(b = a\), \(h = l\). İki dikiş olduğu için 2 ile çarpılır.</li>
+<li>\(W = \dfrac{I}{l/2}\): en uçtaki lif tarafsız eksenden \(l/2\) uzakta. Mukavemetteki \(W = I/y_{maks}\).</li>
+<li>\(\sigma_\perp = \dfrac{F\,L}{W}\): kuvveti dikişe taşıyınca \(M = F\cdot L\) çıkar. Bu moment şeridin üst ucunu duvardan çekip ayırmaya, alt ucunu bastırmaya çalışır. Bu çekme ve basma şerit düzlemine dik olduğu için \(\sigma_\perp\).</li>
+<li>\(\tau_\parallel = \dfrac{F}{2\,a\,l}\): \(F\) aşağı, dikişler de düşey. Kuvvet dikişleri boyuna kaydırır, iki şerit birlikte taşır.</li>
+<li>\(\sigma_v = \sqrt{\sigma_\perp^2 + \tau_\perp^2 + \tau_\parallel^2}\): kaynağa özel birleştirme formülü (DIN 18800). Mises'teki 3 katsayısı burada yok. Bu soruda \(\tau_\perp = 0\).</li>
+</ol>
+
+<div class="two">
+<div>
+<h3>σ⊥'yi ihmal etsek ne olur?</h3>
+<p>Muylu sorusundaki kol dikişinin sayıları (\(\sigma_{kem} = 110\) N/mm², yeşil çizgi):</p>
+<div class="bars">
+<div class="bar"><span class="lab">\(\sigma_\perp\) (eğilme)</span><div class="track"><div class="fill" style="width:53.3%"></div><div class="limit" style="left:91.7%"></div></div><span class="v">64,0</span></div>
+<div class="bar"><span class="lab">\(\tau_\parallel\) (kesme)</span><div class="track"><div class="fill w" style="width:4.4%"></div><div class="limit" style="left:91.7%"></div></div><span class="v">5,3</span></div>
+<div class="bar"><span class="lab">\(\sigma_v\) (ikisi birlikte)</span><div class="track"><div class="fill" style="width:53.5%;background:var(--ink)"></div><div class="limit" style="left:91.7%"></div></div><span class="v">64,2</span></div>
+</div>
+<p>σ⊥'yi atarsan 5,3 bulursun; gerçek değer bunun 12 katı. Dikiş kâğıt üstünde emniyetli görünür, gerçekte kopar.</p>
+</div>
+<div>
+<h3>Kural</h3>
+<ul class="traps">
+<li><b>Büyük olanı asla atma.</b> Konsol tipi bağlantıda \(\sigma_\perp\) moment kolu \(L\) ile büyür, \(\tau_\parallel\) sabit kalır. Bu yüzden eğilme neredeyse hep baskın.</li>
+<li>Küçük olanı atmak sonucu az değiştirir (64,0 yerine 64,2), ama yazması 10 saniye. Sınavda ikisini de yaz; hoca bunu bekliyor.</li>
+<li>Kontrol noktası, \(\sigma_\perp\)'nin en büyük olduğu dikişin en uç noktası. \(\tau_\parallel\) her yerde aynı kabul edildiği için orada birleştirirsin.</li>
+<li>Gerçek bir hasar da oradan başlar: rafın üst vidası duvardan dışarı çekilir.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============ MUYLU ============ -->
+<section class="topic wrap" id="muylu">
+<h2>Muylu nedir? Manivela kolu sorusu çizimli</h2>
+<p><b>Muylu</b> (İng. <i>journal, trunnion</i>), bir milin ya da parçanın yatak içinde dönen veya momenti mile ileten kısa silindirik kısmıdır. Krank milinin muyluları, pedal kolunun ucundaki pim aynı fikir. Bu soruda Ø25'lik kısa bir mil parçası (muylu) Ø40'lık bir <b>göbeğe</b> kaynaklı; göbeğe de 30×10'luk <b>kol levhası</b> kaynaklı. Kolun ucuna \(F\) gelince göbek muylu ekseni etrafında döndürülmek istenir. Bu döndürme momentini dikiş 1 muyluya aktarır.</p>
+<div class="fig">
+<div class="panels">
+<div><svg viewBox="0 0 340 232" role="img" aria-label="Önden görünüş: göbek ve muylu daireleri, muylu çevresinde halka dikiş, göbekten çıkan kol, kol ucunda aşağı doğru F">
+<rect class="p" x="110" y="77" width="156" height="66"/>
+<circle class="p" cx="90" cy="110" r="44"/>
+<path d="M122,77 A46,46 0 0 1 122,143" style="fill:none;stroke:var(--weld);stroke-width:6"/>
+<circle class="w" cx="90" cy="110" r="34"/>
+<circle class="p" cx="90" cy="110" r="27.5" style="fill:var(--chip)"/>
+<text class="small" x="90" y="108" text-anchor="middle">muylu</text>
+<text class="small" x="90" y="123" text-anchor="middle">Ø25</text>
+<text x="200" y="115" text-anchor="middle" class="small">kol 30×10</text>
+<line class="f" x1="262" y1="143" x2="262" y2="196"/>
+<text class="tf" x="270" y="196">F</text>
+<path class="fm" d="M48,150 A58,58 0 0 1 52,68"/>
+<text class="tf" x="6" y="66">M<tspan class="sb" dy="4">b</tspan></text>
+<line class="ext" x1="90" y1="20" x2="90" y2="64"/><line class="ext" x1="134" y1="44" x2="134" y2="76"/><line class="ext" x1="266" y1="20" x2="266" y2="76"/>
+<line class="d" x1="90" y1="26" x2="266" y2="26"/><text x="178" y="18" text-anchor="middle">80 = 60 + 40/2</text>
+<line class="d" x1="134" y1="52" x2="266" y2="52"/><text x="200" y="46" text-anchor="middle">60</text>
+<line class="ext" x1="268" y1="77" x2="300" y2="77"/><line class="ext" x1="268" y1="143" x2="300" y2="143"/>
+<line class="d" x1="294" y1="77" x2="294" y2="143"/><text x="302" y="115">30</text>
+<line class="ext" x1="74" y1="196" x2="104" y2="134"/>
+<text class="small" x="12" y="210">dikiş 1: muylu çevresinde halka</text>
+<line class="ext" x1="150" y1="152" x2="127" y2="139"/>
+<text class="small" x="140" y="164">dikiş 2: kolun dibinde</text>
+<text class="small" x="40" y="172">göbek Ø40</text>
+</svg><div class="pcap"><b>Önden</b><small>Muylu ekseni boyunca bakış. Ölçüler sayılardan çizilmiş şemadır.</small></div></div>
+<div><svg viewBox="0 -8 340 214" role="img" aria-label="Üstten görünüş: göbekten öne çıkan muylu, dibinde halka dikiş; göbeğin yanından çıkan kol, kolun iki yüzünde dikiş">
+<line class="na" x1="120" y1="12" x2="120" y2="146"/>
+<rect class="p" x="92.5" y="24" width="55" height="66" style="fill:var(--chip)"/>
+<rect class="p" x="76" y="90" width="88" height="44"/>
+<polygon class="w" points="92.5,90 92.5,83 85.5,90"/>
+<polygon class="w" points="147.5,90 147.5,83 154.5,90"/>
+<rect class="p" x="164" y="101" width="132" height="22"/>
+<polygon class="w" points="164,101 175,101 164,90"/>
+<polygon class="w" points="164,123 175,123 164,134"/>
+<circle cx="284" cy="112" r="8" style="fill:var(--bg);stroke:var(--force);stroke-width:2.2"/>
+<path d="M279,107 L289,117 M289,107 L279,117" style="stroke:var(--force);stroke-width:2"/>
+<text class="tf" x="268" y="150">F (aşağı)</text>
+<text class="small" x="120" y="60" text-anchor="middle">muylu</text>
+<text class="small" x="120" y="118" text-anchor="middle">göbek</text>
+<text class="small" x="226" y="116" text-anchor="middle">kol</text>
+<line class="ext" x1="40" y1="72" x2="88" y2="87"/><text class="small" x="6" y="68">dikiş 1</text>
+<line class="ext" x1="196" y1="72" x2="170" y2="96"/><text class="small" x="184" y="66">dikiş 2 (üst yüz)</text>
+<line class="ext" x1="196" y1="164" x2="170" y2="128"/><text class="small" x="184" y="178">dikiş 2 (alt yüz)</text>
+<text class="small" x="126" y="10">muylu ekseni</text>
+<line class="ext" x1="164" y1="140" x2="164" y2="190"/><line class="ext" x1="284" y1="122" x2="284" y2="190"/>
+<line class="d" x1="164" y1="184" x2="284" y2="184"/><text x="224" y="198" text-anchor="middle" class="small">60</text>
+</svg><div class="pcap"><b>Üstten</b><small>Muylu yatağa ya da mile gider; kol 10 mm kalınlığında.</small></div></div>
+</div>
+<dl class="legend">
+<dt>muylu</dt><dd>Ø25 kısa mil parçası; momenti mile ya da yatağa iletir</dd>
+<dt>göbek</dt><dd>Ø40 silindirik parça; muylu ve kol buna kaynaklı</dd>
+<dt>dikiş 1</dt><dd>Muylunun göbekten çıktığı yerde çepeçevre köşe dikişi, \(a = 3\) mm: halka, iç çap 25, dış çap 31</dd>
+<dt>dikiş 2</dt><dd>Kol levhasının göbeğe değdiği yerde, levhanın iki yüzünde 30 mm boyunca köşe dikişi, \(a = 5\) mm</dd>
+<dt>\(M_b\)</dt><dd>Muylu eksenine göre döndürme momenti \(= F\cdot 80\); dikiş 1'i burar</dd>
+<dt>80, 60</dt><dd>F'nin muylu eksenine ve kol dikişine uzaklığı; 80 = 60 + göbek yarıçapı 20</dd>
+</dl>
+</div>
+
+<div class="two">
+<div>
+<h3>Hangi dikiş hangi formül?</h3>
+<div class="cmp">
+<div><b>Dikiş 1: halka dikiş, burulma</b>Bölüm 5'teki halka formülü. Moment kolu muylu ekseninden: 80 mm.
+\[I_p = \tfrac{\pi}{32}\left[(d+2a)^4 - d^4\right]\]
+\[\tau = \frac{M_b}{I_p}\cdot\frac{d+2a}{2}\]</div>
+<div><b>Dikiş 2: iki düşey şerit, eğilme + kesme</b>Yukarıdaki konsol formülleri. Moment kolu dikişten: 60 mm.
+\[\sigma_\perp = \frac{F\cdot 60}{W},\ \ \tau_\parallel = \frac{F}{2\,a\,l}\]
+\[\sigma_v = \sqrt{\sigma_\perp^2 + \tau_\parallel^2}\]</div>
+</div>
+</div>
+<div>
+<h3>"Kaynakta bunun formülü vardı" dediğin şey</h3>
+<p>Var, ve kitaptaki çözümde kullanılıyor. "Birleştir" satırındaki \(\sqrt{64{,}0^2 + 5{,}3^2}\), DIN formülü \(\sqrt{\sigma_\perp^2 + \tau_\perp^2 + \tau_\parallel^2}\)'nin \(\tau_\perp = 0\) hâli. Dikiş 1'de tek gerilme \(\tau\) olduğu için birleştirmeye gerek kalmıyor.</p>
+<p class="note">Halka ince olduğunda kısa yol: \(\tau \approx \dfrac{M_b}{2\pi r_m^2 a}\), \(r_m = 14\) mm ile 34,6 N/mm². Kitap \(I_p\) ile dış kenarda 37,9 buluyor. Sınavda \(I_p\) yolunu kullan; kısa yol yalnız sağlama için.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ ŞEKİLLER ============ -->
+<section class="topic wrap" id="sekiller">
+<h2>Dikiş ve birleştirme şekilleri</h2>
+<p>Slayt kaynağı şekil bakımından iki temel gruba ayırıyor: <b>alın</b> ve <b>köşe</b> (bindirme) dikişi. Alın dikişinde iki parçanın arası doldurulur, dikiş parçanın kesitinin yerini alır. Köşe dikişinde iki yüzeyin oluşturduğu köşeye üçgen bir dolgu çekilir. Şekillendirme sorularında hangisini çizeceğini bu bölümden seçersin.</p>
+
+<h3>1. Birleştirme türleri: parçalar nasıl yan yana geliyor</h3>
+<div class="fig">
+<div class="panels">
+<div><svg viewBox="0 0 200 120" role="img" aria-label="Alın birleştirme: aynı düzlemde iki sac, ara dolgu">
+<rect class="p" x="14" y="52" width="80" height="22"/><rect class="p" x="106" y="52" width="80" height="22"/>
+<path class="w" d="M94,52 L106,52 L106,74 L94,74 Z M92,52 Q100,44 108,52 Z"/>
+<line class="f" x1="14" y1="63" x2="2" y2="63"/><line class="f" x1="186" y1="63" x2="198" y2="63"/>
+</svg><div class="pcap"><b>Alın</b><small>Aynı düzlemde, uç uca. Kuvvet akışı düz.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="Bindirme: üst üste binmiş iki sac, uçlarda köşe dikişi">
+<rect class="p" x="14" y="44" width="116" height="18"/><rect class="p" x="70" y="62" width="116" height="18"/>
+<polygon class="w" points="130,62 130,48 144,62"/>
+<polygon class="w" points="70,62 56,62 70,76"/>
+<line class="f" x1="14" y1="53" x2="2" y2="53"/><line class="f" x1="186" y1="71" x2="198" y2="71"/>
+</svg><div class="pcap"><b>Bindirme</b><small>Üst üste. Kuvvet akışı kırılır, ek eğilme.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="T birleştirme: dik sac yatay sacın üstünde, iki yanda köşe dikişi">
+<rect class="p" x="14" y="84" width="172" height="18"/><rect class="p" x="91" y="14" width="18" height="70"/>
+<polygon class="w" points="91,84 91,68 75,84"/><polygon class="w" points="109,84 109,68 125,84"/>
+</svg><div class="pcap"><b>T</b><small>Dik sac yatayın üstünde. Konsollar, nervürler.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="Köşe birleştirme: iki sac L şeklinde, iç köşede dikiş">
+<rect class="p" x="40" y="20" width="140" height="18"/><rect class="p" x="40" y="38" width="18" height="72"/>
+<polygon class="w" points="58,38 58,54 74,38"/>
+</svg><div class="pcap"><b>Köşe</b><small>İki sac L gibi. Kutu ve çerçeve köşeleri.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="Kenar birleştirme: üst üste iki sacın kenarı kaynatılmış">
+<rect class="p" x="20" y="46" width="140" height="14"/><rect class="p" x="20" y="60" width="140" height="14"/>
+<path class="w" d="M160,46 Q174,46 174,60 Q174,74 160,74 Z"/>
+</svg><div class="pcap"><b>Kenar</b><small>Paralel sacların kenarı. Yük taşımaz, sızdırmazlık için.</small></div></div>
+</div>
+<dl class="legend">
+<dt>gri</dt><dd>Birleştirilen parçalar (sac, levha, profil)</dd>
+<dt>sarı</dt><dd>Kaynak dikişi</dd>
+<dt>turuncu ok</dt><dd>Bağlantının taşıdığı kuvvet</dd>
+</dl>
+</div>
+
+<h3>2. Alın dikişinde ağız şekilleri: kalınlığa göre seçilir</h3>
+<p>Kalın sacta ark dibe ulaşamaz; kenarlara pah kırılarak bir <b>kaynak ağzı</b> açılır. Slayttaki kural: 3 mm'ye kadar ağız açmadan (I), 3–20 mm tek taraftan (V), 12–40 mm iki taraftan (X).</p>
+<div class="fig">
+<div class="panels">
+<div><svg viewBox="0 0 200 120" role="img" aria-label="I dikişi: ağız açılmamış ince sac, düz aralık">
+<rect class="p" x="15" y="44" width="81" height="30"/><rect class="p" x="104" y="44" width="81" height="30"/>
+<path class="w" d="M96,44 L104,44 L104,74 L96,74 Z M93,44 Q100,37 107,44 Z M93,74 Q100,80 107,74 Z"/>
+<line class="d" x1="192" y1="44" x2="192" y2="74"/><text class="small" x="176" y="96">t</text>
+</svg><div class="pcap"><b>I dikişi</b><small>t ≤ 3 mm. Ağız açılmaz.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="V dikişi: tek taraftan 60 derece ağız">
+<polygon class="p" points="15,40 75,40 98,80 15,80"/>
+<polygon class="p" points="125,40 185,40 185,80 102,80"/>
+<path class="w" d="M75,40 L125,40 L102,80 L98,80 Z M72,40 Q100,30 128,40 Z"/>
+<path d="M88,22 L100,40 L112,22" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>
+<text class="small" x="100" y="16" text-anchor="middle">60°</text>
+</svg><div class="pcap"><b>V dikişi</b><small>t = 3–20 mm. Tek taraftan; kök altta kalır.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="X dikişi: iki taraftan ağız, simetrik">
+<polygon class="p" points="15,40 86,40 98,60 86,80 15,80"/>
+<polygon class="p" points="114,40 185,40 185,80 114,80 102,60"/>
+<path class="w" d="M86,40 L114,40 L102,60 L114,80 L86,80 L98,60 Z M84,40 Q100,32 116,40 Z M84,80 Q100,88 116,80 Z"/>
+</svg><div class="pcap"><b>X dikişi</b> (çift V)<small>t = 12–40 mm. İki taraftan; simetrik, çarpılma az, kök ortada.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="U dikişi: yuvarlak dipli dar ağız">
+<path class="p" d="M15,40 L86,40 L90,62 Q91,70 98,70 L98,80 L15,80 Z"/>
+<path class="p" d="M185,40 L114,40 L110,62 Q109,70 102,70 L102,80 L185,80 Z"/>
+<path class="w" d="M86,40 L114,40 L110,62 Q109,70 102,70 L102,80 L98,80 L98,70 Q91,70 90,62 Z M84,40 Q100,32 116,40 Z"/>
+</svg><div class="pcap"><b>U dikişi</b><small>Kalın sac. Dar ağız, daha az dolgu; ağzı işlemek pahalı.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="Yarım V dikişi: T birleştirmede dik sacın bir yanına pah">
+<rect class="p" x="15" y="88" width="170" height="16"/>
+<polygon class="p" points="88,10 112,10 112,88 106,88 88,64"/>
+<polygon class="w" points="88,64 106,88 72,88 80,60"/>
+</svg><div class="pcap"><b>HV (yarım V)</b><small>T birleştirmede tek yandan tam nüfuziyet.</small></div></div>
+<div><svg viewBox="0 0 200 120" role="img" aria-label="K dikişi: T birleştirmede dik sacın iki yanına pah">
+<rect class="p" x="15" y="88" width="170" height="16"/>
+<polygon class="p" points="88,10 112,10 112,64 103,88 97,88 88,64"/>
+<polygon class="w" points="88,64 97,88 70,88 80,60"/>
+<polygon class="w" points="112,64 103,88 130,88 120,60"/>
+</svg><div class="pcap"><b>K (çift HV)</b><small>Kalın T birleştirmede; alın dikişi gibi hesaplanır, \(a = t\).</small></div></div>
+</div>
+<dl class="legend">
+<dt>\(t\)</dt><dd>Sac kalınlığı; alın dikişinde dikiş kalınlığı \(a = t\)</dd>
+<dt>ağız</dt><dd>Dikişin dolacağı, kenarlara pah kırılarak açılan boşluk</dd>
+<dt>kök</dt><dd>Ağzın dibi, iki sacın en yakın olduğu yer; dolmazsa güçlü çentik etkisi yapar</dd>
+<dt>60°</dt><dd>Çelikte V ağzının toplam açısı</dd>
+</dl>
+</div>
+<div class="two">
+<div class="callout use"><b>Sınavda nasıl kullanılır</b>"Kalın sacları alın alına birleştirin" (V2025G1-3 tipi) sorusunda X dikişi çiz. Gerekçe: iki taraftan kaynak edilir, kök ortada ve dolu kalır, çarpılma simetrik olduğu için birbirini dengeler. Slayt da "V yerine X dikişi tercih edilmeli" diyor. V çizersen ters taraftan bir kök dikişi ekle.</div>
+<div class="callout like"><b>Benzetme</b>Kalın iki tahtayı tutkalla uç uca yapıştırmak için kenarlarını eğik keserek yüzeyi büyütürsün. Kaynak ağzı da arkın sacın dibine kadar ulaşıp her yeri eritebilmesi için açılan "yol"dur.</div>
+</div>
+
+<h3>3. Köşe dikişinin profili: \(a\) içteki üçgenden ölçülür</h3>
+<div class="fig">
+<div class="panels">
+<div><svg viewBox="0 0 200 130" role="img" aria-label="Düz köşe dikişi: üçgen kesit">
+<rect class="p" x="40" y="10" width="16" height="90"/><rect class="p" x="40" y="100" width="150" height="16"/>
+<polygon class="w" points="56,100 56,56 100,100"/>
+<line x1="56" y1="100" x2="78" y2="78" style="stroke:var(--force);stroke-width:2"/><text class="tf" x="62" y="76">a</text>
+</svg><div class="pcap"><b>Düz</b><small>Standart. Hesaptaki üçgen tam dolu.</small></div></div>
+<div><svg viewBox="0 0 200 130" role="img" aria-label="Dışbükey köşe dikişi: dışa taşkın">
+<rect class="p" x="40" y="10" width="16" height="90"/><rect class="p" x="40" y="100" width="150" height="16"/>
+<path class="w" d="M56,56 Q92,64 100,100 L56,100 Z"/>
+<line x1="56" y1="56" x2="100" y2="100" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3"/>
+<line x1="56" y1="100" x2="78" y2="78" style="stroke:var(--force);stroke-width:2"/><text class="tf" x="62" y="76">a</text>
+</svg><div class="pcap"><b>Dışbükey</b><small>Fazla dolgu sayılmaz. Geçişte keskin açı: çentik, dinamikte kötü.</small></div></div>
+<div><svg viewBox="0 0 200 130" role="img" aria-label="İçbükey köşe dikişi: içe kavisli, yumuşak geçiş">
+<rect class="p" x="40" y="10" width="16" height="90"/><rect class="p" x="40" y="100" width="150" height="16"/>
+<path class="w" d="M56,48 Q64,92 108,100 L56,100 Z"/>
+<line x1="56" y1="70" x2="86" y2="100" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3"/>
+<line x1="56" y1="100" x2="71" y2="85" style="stroke:var(--force);stroke-width:2"/><text class="tf" x="60" y="82">a</text>
+</svg><div class="pcap"><b>İçbükey</b><small>Yumuşak geçiş, kuvvet akışı düzgün: dinamik yükte en iyi. \(a\) küçük ölçülür.</small></div></div>
+</div>
+<dl class="legend">
+<dt>\(a\)</dt><dd>Dikiş kalınlığı: dikişin içine sığan en büyük ikizkenar üçgenin kökten hipotenüse yüksekliği</dd>
+<dt>kesikli çizgi</dt><dd>O iç üçgenin hipotenüsü; dışındaki dolgu hesaba katılmaz</dd>
+</dl>
+</div>
+
+<h3>4. Konstrüktif esaslar (slayt)</h3>
+<div class="cmp">
+<div><b>Kökü çekmeye maruz bırakma</b>Tek taraflı köşe dikişinde yük, dikişin kökünü açacak yönde gelmesin; kökü basacak tarafa koy ya da iki taraflı dikiş çek.</div>
+<div><b>Dikişleri bir noktada yığma</b>Üç dikiş aynı köşede kesişirse ısı ve iç gerilme yığılır. Nervürün köşesini pahla, dikişleri ayır.</div>
+<div><b>Kökü dolu bırak</b>Alın dikişinin dibinde boşluk kalırsa güçlü çentik etkisi yapar. Ters taraftan kök dikişi çek; V yerine X seç.</div>
+<div><b>Eğilme rijitliğine dikkat</b>Konsol levhasını yükün doğrultusunda dik koy, yassı yatırma; \(I\) büyür, \(\sigma_\perp\) küçülür.</div>
+</div>
+</section>
+
+<!-- ============ YÖNTEMLER ============ -->
+<section class="topic wrap" id="yontem">
+<h2>Kaynak yöntemleri ve sınıflandırma (sözel)</h2>
+<div class="callout use"><b>Sınav önceliği</b>Çıkmışlarda yöntemler doğrudan sorulmamış. Kaynak sözelleri malzeme uygunluğu, artılar ve eksiler, kalite grupları, emniyet gerilmesi ve 2025'teki doğru–yanlış üzerinden geliyor; onlar <a href="https://claude.ai/artifact/1qKhbfQXSrofLohg8jQGVH">Sözel Kitap</a>'ta. Bu bölümü "kaynağı tanımlayıp sınıflandırınız" gelirse diye bir paragraf yazabilecek kadar bil.</div>
+
+<h3>Tanım</h3>
+<p>Kaynak; ısı, basınç ya da ikisiyle, gerekirse ek malzeme de kullanarak parçaları <b>çözülemez</b> biçimde birleştirme ya da kaplama işlemidir. Bağ, birleşen malzemeler arasındaki <b>kohezyon</b> kuvvetlerine dayanır: parçalar, aynı parçanın iki yarısı gibi birleşir. Perçin ve cıvatada ise bağ şekil ya da sürtünmeyle sağlanır.</p>
+
+<h3>İki temel yöntem</h3>
+<div class="tree">
+<div class="node"><h4>Ergitme kaynağı</h4>
+<p>Parçaların kenarları, çoğu zaman bir ek metalle (elektrot, kaynak teli) birlikte <b>eritilir</b>; sıcaklık ergime noktasına çıkar. Ek metalin ergime sıcaklığı ana malzemeninkiyle aynı ya da çok yakın olmalı.</p>
+<p class="ex2">Örnekler (slayt): elektrik ark kaynağı, elektrik direnç kaynağı, oksi-yanıcı gaz kaynağı, lazer kaynağı.</p></div>
+<div class="node b"><h4>Basınç (katı hal, pres) kaynağı</h4>
+<p>Isı ve/veya basınç kullanılır, ama sıcaklık yalnız <b>yumuşama</b> noktasına çıkar; ana metal erimez, ek metal kullanılmaz. Parçalar plastik hâldeyken birbirine bastırılarak birleşir.</p>
+<p class="ex2">Örnekler (slayt): demirci kaynağı, difüzyon kaynağı, sürtünme kaynağı.</p></div>
+</div>
+
+<h3>Sınıflandırma (slayt)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Neye göre</th><th>Sınıflar</th></tr></thead>
+<tbody>
+<tr><td>Amaç</td><td>Birleştirme kaynağı, kaplama kaynağı, kesme kaynağı</td></tr>
+<tr><td>Malzeme</td><td>Metal kaynağı, plastik kaynağı</td></tr>
+<tr><td>Uygulama</td><td>El ile, makina ile, tam otomatik</td></tr>
+<tr><td>Temel yöntem</td><td>Ergitme kaynağı, basınç (pres) kaynağı</td></tr>
+<tr><td>Şekil</td><td>Alın dikişi, köşe (bindirme) dikişi</td></tr>
+</tbody></table></div>
+
+<h3>Ark kaynağının türleri (ek bilgi)</h3>
+<p class="note">Slaytta ayrıntısı yok; derste anlatıldıysa tanıman için. Hepsinde ark, elektrotla parça arasında oluşur; fark, kaynak banyosunun havadan nasıl korunduğu.</p>
+<div class="cmp">
+<div><b>Örtülü elektrot</b>El ile. Elektrotun örtüsü yanarak koruyucu gaz ve cüruf yapar. Şantiye ve tamir işi.</div>
+<div><b>MIG/MAG (gazaltı)</b>Makaradan sürekli tel gelir; koruyucu gaz (MIG asal, MAG aktif). Hızlı, seri imalat.</div>
+<div><b>TIG</b>Erimeyen tungsten elektrot, ayrı dolgu çubuğu, argon. Temiz ve hassas: ince sac, paslanmaz, alüminyum.</div>
+<div><b>Tozaltı</b>Ark toz örtüsünün altında yanar. Otomatik, kalın saclar ve uzun düz dikişler.</div>
+</div>
+
+<h3>Isının tesiri altındaki bölge (ITAB)</h3>
+<div class="two">
+<div class="fig"><svg viewBox="0 0 420 170" role="img" aria-label="Kaynak dikişi, yanında ısının tesiri altındaki bölge ve dışında etkilenmeyen ana malzeme">
+<rect class="p" x="20" y="60" width="380" height="60"/>
+<rect x="128" y="60" width="164" height="60" style="fill:var(--stressf2);stroke:none"/>
+<path class="w" d="M180,60 L240,60 L218,120 L202,120 Z M176,60 Q210,44 244,60 Z"/>
+<line class="ext" x1="128" y1="56" x2="128" y2="132"/><line class="ext" x1="292" y1="56" x2="292" y2="132"/>
+<text x="210" y="36" text-anchor="middle" class="small">kaynak metali (erimiş, döküm yapısı)</text>
+<text x="150" y="148" text-anchor="middle" class="tf" style="font-size:13px">ITAB</text>
+<text x="270" y="148" text-anchor="middle" class="tf" style="font-size:13px">ITAB</text>
+<text x="66" y="148" text-anchor="middle" class="small">ana malzeme</text>
+<text x="354" y="148" text-anchor="middle" class="small">ana malzeme</text>
+</svg>
+<dl class="legend">
+<dt>sarı</dt><dd>Kaynak metali: eriyip katılaşmış, yapısı döküm gibi</dd>
+<dt>ITAB</dt><dd>Isının tesiri altındaki bölge: erimez ama ısınıp soğuduğu için iç yapısı değişir (iri tane, sertleşme)</dd>
+<dt>ana malzeme</dt><dd>Isıdan etkilenmeyen, haddelenmiş özgün yapı</dd>
+</dl></div>
+<div>
+<p>Kaynak sözellerinin çoğu bu bölgeye bağlanır:</p>
+<ul class="traps">
+<li><b>Karbon</b> %0,22'yi aşarsa ITAB hızlı soğurken sertleşir ve çatlar. Bu yüzden kaynağa uygun çelikler C &lt; %0,22 (St37, St52).</li>
+<li><b>Ön ısıtma</b> soğumayı yavaşlatır, sertleşmeyi önler: St50–70 ancak ön ısıtmayla kaynak edilir.</li>
+<li><b>Soğuk şekillendirilmiş</b> çelikte kaynak ısısı bu sertliği bozar, bölge gevrekleşir.</li>
+<li>Döküm yapısı ile hadde yapısının geçişi mukavemeti düşürür; dikiş kenarı çentik gibi davranır. Bu yüzden dinamikte \(v_1 &lt; 1\).</li>
+</ul>
+</div>
+</div>
+
+<h3>Kaynak kalitesini belirleyen altı faktör (slayt)</h3>
+<p>Malzeme (kaynağa uygun mu) · hazırlık (ağız açma, temizlik) · yöntem (malzemeye, kalınlığa, zorlanmaya uygun) · kaynak malzemesi (uygun elektrot, tel) · personel (eğitimli, sertifikalı kaynakçı) · kontrol (tahribatsız muayene). Bunlar I., II. ve III. kaliteyi belirler; hesaba \(v_2\) olarak girer.</p>
+<div class="next">Sayısal hesaplar, \(\sigma_{kem}\) ve çözümlü sorular için <a href="https://claude.ai/artifact/YXTsXyRZSG86JYeLjnY3BP">Sayısal Kitap</a>'ın Kaynak bölümüne dön.</div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],output:'mathml',throwOnError:false});}catch(e){}
+try{const MAP={'¸':'̧','¨':'̈','˘':'̆','˙':'̇','ˇ':'̌','´':'́','`':'̀','^':'̂','˜':'̃'};
+document.querySelectorAll('math mover[accent="true"]').forEach(mv=>{const b=mv.children[0],a=mv.children[1];if(!b||!a)return;const c=MAP[a.textContent];if(!c||b.textContent.length!==1)return;const ch=(b.textContent+c).normalize('NFC');if(ch.length!==1)return;const n=document.createElementNS('http://www.w3.org/1998/Math/MathML',b.localName);for(const at of b.attributes)n.setAttribute(at.name,at.value);n.textContent=ch;mv.replaceWith(n);});}catch(e){}
+}
+</script>
