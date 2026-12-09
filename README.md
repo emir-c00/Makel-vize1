@@ -25,6 +25,7 @@ Birkaç önemli not:
 | `sayisal/index.html` | **Sayısal kitap.** Şekilli konu anlatımı, formüller ve en sonda **Sorular** bölümü: 22 çıkmış soru adım adım çözümlü | Ana kaynak |
 | `sozel/index.html` | **Sözel kitap.** Sınavda çıkan 50 sözel sorunun konusu anlatılıyor, cevaplar kapalı kartlarda | Sayısaldan sonra |
 | `SOZEL_OZET.md` | Her sözel sorunun cevabının tek satırlık iskeleti | Sınavdan önceki gece ve sabah |
+| `not-ozeti/index.html` | **Not özeti.** El yazısı Makel_1 notlarının formülleri, çözüm yolları ve sözel özleri | Sınav sabahı hızlı tekrar |
 | `formul/index.html` | **Formül kâğıdı.** Bütün formüller, ne zaman ve nasıl kullanılacağı, hangi soruda hangi zincir; A4 yazdırılabilir | Soru çözerken yanında, sınav sabahı |
 | `kaynak/index.html` | **Kaynak atlası.** Köşebent bağlantısı, σ⊥–τ∥ farkı, muylu sorusu çizimi, dikiş şekilleri, kaynak yöntemleri | Kaynakta takılınca |
 | `kartlar/index.html` | **Ezber kartları** (127 kart): formüller, katsayılar, tanımlar | Ders aralarında, yolda |

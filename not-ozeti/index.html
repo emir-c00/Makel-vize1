@@ -1,0 +1,456 @@
+<title>MAK301 Not Özeti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and exact
+   IDEA teknik resim paftası: mürekkep çizgi, ölçü okları, taranmış kesit, her şeklin altında sembol cetveli
+   PICTURE en üstte "mukavemet araçları → konular" kullanım haritası; her bölümde mekanizmanın çizimi
+   COLOUR beyaz kâğıt, lacivert mürekkep, turuncu-kırmızı kuvvet, mavi gerilme, amber kaynak
+   TYPE IBM Plex Sans 700 + IBM Plex Sans
+   LAYOUT başlık + harita üstte; bölümlerde metin ve şekil yan yana, telefonda alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1522);
+--paper:light-dark(#f3f5f9,#172033);
+--ink:light-dark(#14213d,#e8edf6);
+--muted:light-dark(#566079,#a9b3c7);
+--line:light-dark(#d6dce7,#2c3a55);
+--force:light-dark(#d9480f,#ff8f57);
+--stress:light-dark(#1b63d4,#74adff);
+--stressf:light-dark(rgba(27,99,212,.16),rgba(116,173,255,.24));
+--stressf2:light-dark(rgba(217,72,15,.14),rgba(255,143,87,.22));
+--weld:light-dark(#f4b41f,#d99a14);
+--part:light-dark(#dfe5ef,#2b3956);
+--ok:light-dark(#1f7a36,#6ad68a);
+--chip:light-dark(#eef2f8,#1d2a42)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 14px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--muted);max-width:70ch;margin:0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+nav.toc a:hover{outline:1.5px solid var(--ink)}
+section.topic{padding-block:40px 28px;border-bottom:1px solid var(--line);scroll-margin-top:56px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:21px;line-height:1.25;margin:34px 0 10px}
+h4{font-size:17px;margin:18px 0 6px}
+p{margin:8px 0;max-width:72ch}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.callout{background:var(--paper);border-radius:12px;padding:14px 16px}
+.callout>b:first-child{display:block;margin-bottom:4px;font-size:15px}
+.callout.use{border-left:4px solid var(--stress)}
+.callout.like{border-left:4px solid var(--weld)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.fig{background:var(--paper);border-radius:12px;padding:12px 12px 14px;margin:12px 0}
+.fig svg{display:block;width:100%;height:auto;max-height:420px}
+.fig .cap{font-size:14px;color:var(--muted);margin:6px 4px 0}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.panels>div{background:var(--bg);border-radius:10px;padding:8px}
+.pcap{text-align:center;font-size:15px;margin-top:2px}
+.legend{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;margin:12px 4px 0;font-size:14.5px;line-height:1.45}
+.legend dt{font-weight:600;white-space:nowrap}
+.legend dd{margin:0}
+.legend::before{content:"Şekildeki semboller";grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.formula{border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--bg)}
+.formula .eq{overflow-x:auto;font-size:18px;padding-block:2px}
+.formula .sym{font-size:14px;color:var(--muted);margin-top:4px}
+.recipe{counter-reset:s;list-style:none;padding:0;margin:0}
+.recipe li{counter-increment:s;position:relative;padding:9px 0 9px 42px;border-top:1px solid var(--line)}
+.recipe li::before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.traps{padding-left:20px;margin:6px 0}
+.traps li{margin:6px 0}
+.traps li::marker{color:var(--force)}
+.ex{background:var(--paper);border-radius:12px;padding:14px 16px;margin:12px 0}
+.ex .step{margin:8px 0}
+.ex .step b{color:var(--muted);font-weight:600}
+.res{font-weight:700;color:var(--ok)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.q b{display:block;font-size:15px}
+.q .fix{color:var(--force);font-size:13.5px;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13.5px}
+.map td{min-width:150px}
+.map td:first-child,.map th:first-child{min-width:160px;position:sticky;left:0;background:var(--bg);z-index:1}
+.map .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--stress)}
+.map .no{color:var(--line)}
+.mapwrap{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14.5px}
+.track{position:relative;height:22px;background:var(--chip);border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--stress)}
+.fill.w{background:var(--weld)}
+.limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ok)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+.chain{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:8px 0 6px}
+.chain span{background:var(--chip);border-radius:8px;padding:6px 10px;font-size:14.5px}
+.chain i{font-style:normal;color:var(--muted)}
+.chain span.k{background:var(--ink);color:var(--bg)}
+.next{background:var(--paper);border-radius:12px;padding:12px 16px;margin:18px 0 0;font-size:15px}
+svg text{font:14px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.panels svg text{stroke:var(--bg)}
+svg .sb{font-size:10.5px}
+svg .small{font-size:12.5px;fill:var(--muted)}
+svg .tf{fill:var(--force);font-weight:700}
+svg .ts{fill:var(--stress);font-weight:700}
+svg .tok{fill:var(--ok);font-weight:600}
+.p{fill:var(--part);stroke:var(--ink);stroke-width:1.5}
+.w{fill:var(--weld);stroke:var(--ink);stroke-width:1.2}
+.hatch{fill:url(#hatch);stroke:var(--ink);stroke-width:1.2}
+.crater{fill:url(#hatchW);stroke:var(--ink);stroke-width:1}
+.f{stroke:var(--force);stroke-width:2.6;fill:none;marker-end:url(#aF)}
+.fm{stroke:var(--force);stroke-width:2.4;fill:none;marker-end:url(#aF)}
+.sa{stroke:var(--stress);stroke-width:2;fill:none;marker-end:url(#aS)}
+.s{fill:var(--stressf);stroke:var(--stress);stroke-width:1.5}
+.s2{fill:var(--stressf2);stroke:var(--force);stroke-width:1.5}
+.d{stroke:var(--muted);stroke-width:1.2;fill:none;marker-start:url(#aD);marker-end:url(#aD)}
+.ext{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.cut{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 4}
+.na{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:8 4}
+.ax{stroke:var(--ink);stroke-width:1.4;fill:none;marker-end:url(#aD)}
+.curve{stroke:var(--ink);stroke-width:2.6;fill:none}
+.guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.emline{stroke:var(--ok);stroke-width:2;stroke-dasharray:7 4}
+.big{stroke:var(--ink);stroke-width:3;fill:none;marker-end:url(#aD)}
+.mkF{fill:var(--force)}.mkS{fill:var(--stress)}.mkD{fill:var(--muted)}
+.hb{fill:var(--part)}.hl{stroke:var(--muted);stroke-width:1.3}.hw{fill:var(--weld)}.hl2{stroke:var(--ink);stroke-width:1.2}
+.gbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.gpanel[hidden]{display:none}
+.fig svg.mw{max-width:600px;margin-inline:auto}
+.gpanel{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.ghead{display:flex;gap:8px;align-items:center}
+.ghead input{flex:1;font:16px "IBM Plex Sans",system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ghead button{border:0;background:var(--chip);color:var(--ink);border-radius:10px;padding:11px 14px;font:600 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.glist{overflow-y:auto;margin-top:12px;display:grid;gap:2px}
+.gi{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.gi .gs{font-weight:700;font-size:16px}
+.gi .gt{color:var(--muted);font-size:13px}
+@media(max-width:760px){.two,.intro{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .lab{grid-column:1/-1}.legend{grid-template-columns:max-content minmax(0,1fr);gap:4px 10px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* ---- Sorular ---- */
+[hidden]{display:none!important}
+.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.qprog{font-weight:600}
+.qtools button,.qctl button{font:600 14.5px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:999px;padding:9px 15px;cursor:pointer;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);min-height:40px}
+.qctl button.pri{background:var(--ink);color:var(--bg)}
+.qctl button:disabled{opacity:.45;cursor:default}
+.qctl button:focus-visible,.qtools button:focus-visible{outline:2px solid var(--stress);outline-offset:2px}
+.qjump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.qjump a{text-decoration:none;color:var(--ink);background:var(--chip);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.qjump a span{color:var(--muted);font-weight:400;margin-left:2px}
+.qtopic{scroll-margin-top:60px}
+.qtopic>h3{margin-top:40px}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;margin:14px 0;scroll-margin-top:64px}
+.qcard.is-done{border-color:var(--ok)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.qid{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.qmeta{color:var(--muted);font-size:14px}
+.tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--chip);white-space:nowrap}
+.tag.den{background:var(--stressf2);color:var(--force)}
+.tag.ek{color:var(--muted)}
+.done{margin-left:auto;display:inline-flex;gap:7px;align-items:center;font-size:14.5px;font-weight:600;cursor:pointer;user-select:none}
+.done input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.qtext{max-width:78ch;margin:10px 0;overflow-x:auto}
+.qfig{margin:10px 0;background:var(--paper);border-radius:12px;padding:10px;max-width:620px;isolation:isolate}
+.qfig img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+:root[data-theme=dark] .qfig img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qfig img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
+.qctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.hint{background:var(--paper);border-left:4px solid var(--weld);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px;max-width:78ch;overflow-x:auto}
+.hint::before{content:"İpucu";display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.sol{list-style:none;counter-reset:st;padding:0;margin:6px 0 0;max-width:86ch}
+.sol li{counter-increment:st;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);overflow-x:auto}
+.sol li::before{content:counter(st);position:absolute;left:0;top:10px;width:27px;height:27px;border-radius:50%;background:var(--chip);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13.5px}
+.sol li>b:first-child{margin-right:3px}
+.sol li.res::before{content:"✓";background:var(--ok);color:var(--bg)}
+.qnote{font-size:14px;color:var(--force);background:var(--stressf2);border-radius:10px;padding:9px 12px;margin:10px 0 0;max-width:86ch;overflow-x:auto}
+.qnote::before{content:"Not: ";font-weight:700}
+@media(max-width:520px){.qcard{padding:14px 12px 12px}.sol li{padding-left:34px}.sol li::before{width:24px;height:24px;font-size:12.5px}.qctl button{padding:8px 12px}}
+main a{color:var(--stress)}
+.q a.qlink{font-weight:600;color:var(--stress);margin-left:8px;white-space:nowrap;text-decoration:none;font-size:14px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="aF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkF"/></marker>
+<marker id="aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkS"/></marker>
+<marker id="aD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="mkD"/></marker>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hb"/><line x1="0" y1="0" x2="0" y2="8" class="hl"/></pattern>
+<pattern id="hatchW" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hw"/><line x1="0" y1="0" x2="0" y2="6" class="hl2"/></pattern>
+</defs>
+</svg>
+
+
+<style>
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px;margin:14px 0 24px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 10px;break-inside:avoid;background:var(--bg)}
+.card h2{font-size:21px;margin:0 0 2px;display:flex;gap:8px;align-items:baseline}
+.card h2 .n{font-size:13px;font-weight:600;color:var(--bg);background:var(--ink);border-radius:999px;padding:2px 9px}
+.card .when{font-size:13.5px;color:var(--muted);margin:0 0 6px;max-width:none}
+.r{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--line);padding:7px 0}
+.r .f{overflow-x:auto;font-size:16px}
+.r .u{font-size:13.5px;line-height:1.45}
+.r .u i{font-style:normal;color:var(--force);font-weight:600}
+.sub{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--stress);margin:10px 0 0}
+.how{background:var(--paper);border-radius:10px;padding:9px 12px;margin:8px 0 2px;font-size:14px}
+.how b:first-child{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.how ol{margin:4px 0 0;padding-left:20px}
+.how li{margin:2px 0}
+.soz{font-size:14px;margin:6px 0 0;padding-left:18px}
+.soz li{margin:3px 0}
+.warn{border-left:4px solid var(--force);background:var(--stressf2);border-radius:10px;padding:9px 12px;margin:10px 0;font-size:14.5px}
+.out{opacity:.92}
+.out h2 .n{background:var(--muted)}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr)}}
+@media print{nav.toc{display:none!important}body{font-size:11px}.wrap{max-width:none;padding:0 6mm}.sheet{display:block;columns:2;column-gap:5mm}.card{margin:0 0 4mm;padding:5px 7px}.r{grid-template-columns:minmax(0,1fr);padding:3px 0}.r .f{font-size:11px}.r .u,.how,.soz{font-size:9px}.card h2{font-size:13px}@page{size:A4;margin:8mm}}
+</style>
+<header class="top wrap">
+<h1>MAK301 Not Özeti</h1>
+<p class="lead">Yüklediğin 30 sayfalık notun (Makel_1) formülleri ve çözümlü sorulardaki yöntemler, konu konu. Her kartta önce formüller, sonra <b>"Notlardaki çözüm yolu"</b> kutusu, sonra sözel cevapların özü. Yay, mil–aks ve kavrama vize kapsamı dışında; en altta kısaca duruyor.</p>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="wrap">
+<a href="#muk">Mukavemet</a><a href="#yor">Yorulma</a><a href="#kay">Kaynak</a><a href="#leh">Lehim</a><a href="#yap">Yapıştırma</a><a href="#per">Perçin</a><a href="#civ">Cıvata</a><a href="#mil">Mil–göbek</a><a href="#kama">Kama, pim, perno</a><a href="#fark">Dikkat</a><a href="#dis">Kapsam dışı</a>
+</div></nav>
+
+<main class="wrap">
+<div class="warn" id="fark"><b>Notla ders arasında dikkat edilecek 4 nokta.</b>
+(1) Notlardaki kaynak örneklerinin bazısında \(\sigma_v = \sqrt{\sigma_e^2 + 3\tau^2}\) (Mises), bazısında \(\sqrt{\sigma_\perp^2+\tau_\perp^2+\tau_\parallel^2}\) (yeni sistem) var. Soru söylemiyorsa kaynakta yeni sistemi kullan, istersen ikisini de yaz (makaralı askı örneğinde 288,3 ve 279,5 çıkıyor, ikisi de emniyetli).
+(2) Somun altı sürtünme yarıçapı verilmemişse notlar \(r_a \approx 0{,}7\,d\) alıyor; bu kabulü kâğıda yaz.
+(3) Pres geçmede \(\Delta U = 2(0{,}4R_{zM} + 0{,}4R_{zG}) = 0{,}8(R_{zM}+R_{zG})\); ikisi aynı şey.
+(4) Konik geçmede notlar otoblokajı \(\alpha \le 2\rho\) diye yazıyor (\(\alpha\) tam koni açısı); bu, \(\alpha/2 \le \rho\) ile aynı.</div>
+
+<div class="sheet">
+
+<!-- MUKAVEMET -->
+<div class="card" id="muk"><h2><span class="n">1</span>Mukavemet ve hasar hipotezleri</h2>
+<p class="when">Notun ilk sayfası. Her konuda kullanılır.</p>
+<div class="r"><div class="f">\(\sigma = \dfrac{F_n}{A}\quad \tau = \dfrac{F_t}{A}\quad \sigma_e = \dfrac{M_e}{I_x}\,y = \dfrac{M_e}{W_x}\quad \tau_b = \dfrac{M_b}{I_p}\,r = \dfrac{M_b}{W_p}\)</div><div class="u">Çekme–basma, kesme (kuvvet çifti arası mesafe az), eğilme, burulma.</div></div>
+<div class="r"><div class="f">\(\sigma_{1,2} = \dfrac{\sigma_x+\sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x-\sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div><div class="u">Düzlem gerilmede asal gerilmeler; asal doğrultu \(\tan 2\theta = 2\tau_{xy}/(\sigma_x - \sigma_y)\). Cıvatada sıkmadan çekme + burulma bu durumdur.</div></div>
+<div class="r"><div class="f">\(\tau_{maks} = \sqrt{\left(\dfrac{\sigma_x-\sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div><div class="u">En büyük kayma; Mohr dairesinin yarıçapı.</div></div>
+<div class="r"><div class="f">Normal: \(\sigma_v = \max(|\sigma_1|,|\sigma_2|)\)<br>Tresca: \(\sigma_1 - \sigma_2\) (zıt işaret), \(\max(|\sigma_1|,|\sigma_2|)\) (aynı işaret)</div><div class="u">Gevrek malzemede normal gerilme hipotezi; Tresca sünek, temkinli.</div></div>
+<div class="r"><div class="f">Mises: \(\sigma_v = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{\sigma_e^2 + 3\tau_b^2}\)</div><div class="u">İkinci şekli yalnız eğilme + burulma (bir σ, bir τ) varken.</div></div>
+<div class="r"><div class="f">Kaynak (yeni sistem): \(\sigma_v = \sqrt{\sigma_\perp^2 + \tau_\perp^2 + \tau_\parallel^2}\)</div><div class="u">DIN 18800, statik. Dinamikte DIN 15018: \(\sqrt{\sigma_\perp^2 + \sigma_\parallel^2 - \sigma_\perp\sigma_\parallel + 2(\tau_\perp^2 + \tau_\parallel^2)}\).</div></div>
+</div>
+
+<!-- YORULMA -->
+<div class="card" id="yor"><h2><span class="n">2</span>Yorulma (sözel)</h2>
+<p class="when">Notlarda yalnız sözel: Smith, Wöhler, sürekli ve zaman mukavemeti.</p>
+<ul class="soz">
+<li><b>Smith diyagramı:</b> yatay \(\sigma_m\), düşey \(\sigma\); işaretler \(\sigma_{Ak}\) (akma), \(\sigma_D\) (tam değişken yorulma sınırı), \(\sigma_T\) (titreşimli), \(\sigma_{m1}\) (ortalama), \(\sigma_D'\) (sınır gerilme genliği). Kullanım: \(\sigma_{m}\)'yi işaretle, karşısındaki \(\sigma_D'\)'yi oku, nominal genlik \(\sigma_D'\)'yi aşmıyorsa parça emniyetli.</li>
+<li><b>Wöhler eğrisi:</b> aynı cins birçok numuneye farklı dinamik gerilme uygulanır, kırıldığı çevrim sayısı logaritmik eksende işaretlenir (S–N). Çelikte ~\(10^7\) çevrimden sonra yatay: solu <b>zaman mukavemeti</b>, sağı <b>sürekli mukavemet</b> bölgesi.</li>
+<li><b>Sürekli mukavemet:</b> sonsuz çevrim boyunca (çelikte ~\(10^7\)) hasarsız taşınabilen en büyük gerilme. <b>Zaman mukavemeti:</b> sürekli mukavemetin üzerindeki bir gerilmeye belirli bir çevrim sayısı boyunca dayanma; sonra yorulma hasarı.</li>
+</ul>
+</div>
+
+<!-- KAYNAK -->
+<div class="card" id="kay"><h2><span class="n">3</span>Kaynak</h2>
+<p class="when">Notlarda 9 çözümlü soru. Akış hep aynı: \(\sigma_{kem}\) → gerilmeler → karşılaştır.</p>
+<div class="sub">Geometri</div>
+<div class="r"><div class="f">Alın: \(a = t\) (farklıysa \(t_{min}\))<br>Köşe: \(a = h\) (üçgenin yüksekliği)<br>Bindirme: \(a = \tfrac{1}{\sqrt2}\,t \approx 0{,}7\,t\)</div><div class="u">Dikiş kalınlığı.</div></div>
+<div class="r"><div class="f">Kılavuzsuz: \(\sum l = (l_1 - 2a) + (l_2 - 2a) + \dots\)<br>Kılavuzlu: \(l = b\)</div><div class="u">Kılavuz (ek parça) kullanılmayacaksa tasarım boyu \(l + 2a\).</div></div>
+<div class="r"><div class="f">\(A_k = \sum a\,l\)</div><div class="u">Kesmeyi <b>kuvvete paralel</b> dikişler taşır. Halka dikişte \(A_k = a\,\pi d\).</div></div>
+<div class="sub">Gerilmeler</div>
+<div class="r"><div class="f">\(\sigma_{ç,b} = \dfrac{F}{A_k}\qquad \tau_k = \dfrac{F}{A_k}\)</div><div class="u">Çekme–basma ve kesme.</div></div>
+<div class="r"><div class="f">Dikişe dik eğilme: \(W_x = \sum a\,\dfrac{l^2}{6}\)</div><div class="u">Dikişler levhanın iki yanında, moment dikiş düzlemine dik. \(\sum a > t\) ise \(\sum a = t\) al.</div></div>
+<div class="r"><div class="f">Dikişe paralel eğilme: \(W_y = \dfrac{I_y}{t/2 + a}\)</div><div class="u">Moment dikiş düzleminde; \(I_y\) dikiş şeritlerinden, Steiner ile.</div></div>
+<div class="r"><div class="f">Burulma (halka): \(I_p = \dfrac{\pi}{32}\left[(d+2a)^4 - d^4\right]\), \(W_p = \dfrac{I_p}{(d+2a)/2}\)</div><div class="u">\(\tau_b = M_b/W_p\). Bijon anahtarı, manivela–muylu soruları.</div></div>
+<div class="r"><div class="f">Silindirik kap: \(\sigma_t = \dfrac{p D_i}{2t}\), \(\sigma_e = \dfrac{p D_i}{4t}\)</div><div class="u">\(\sigma_t = 2\sigma_e\): <b>boyuna dikiş</b> (teğetsel gerilmeye maruz) daha kritik.</div></div>
+<div class="sub">Emniyet</div>
+<div class="r"><div class="f">\(\sigma_{kem} = v_1\,v_2\,v_3\,\dfrac{\sigma_{em}}{S}\)</div><div class="u">\(v_1\) dikiş faktörü, \(v_2\) kalite (eski: I 1, II 0,8, III 0,5; yeni: 0,5 / 0,8 / 0,9 / 1,0), \(v_3\) gerilme faktörü. Statikte \(\sigma_{Ak}/S\), dinamikte \(\sigma_D\) ya da \(\sigma_T\) bölü \(S\). Notlarda kesme için \(\tau_{kem} \approx \sigma_{kem}/2\) ya da \(0{,}8\,\tau_{Ak}\).</div></div>
+<div class="r"><div class="f">Nokta (punta) kaynağı: \(\tau = \dfrac{F}{n\,i\,\pi d^2/4}\)</div><div class="u">\(n\) punta sayısı, \(i\) tesir sayısı (1 ya da 2).</div></div>
+<div class="how"><b>Notlardaki çözüm yolu</b><ol>
+<li>Önce \(\sigma_{kem}\)'i hesapla (soru \(v\)'leri veriyorsa onları kullan).</li>
+<li>Kuvveti dikişe taşı: \(M = F\cdot L\) (manivelada kol \(60 + 40/2\) gibi göbek yarıçapı eklenir).</li>
+<li>\(W\)'yi dikiş şeklinden kur; U profil gibi karışık kesitte ağırlık merkezini \(y_a = \sum A_i y_i / \sum A_i\) ile bul, \(I\)'yı Steiner ile taşı.</li>
+<li>\(\sigma_e = M/W\), \(\tau = F/A_k\) (yalnız paralel dikişler). \(\tau \ll \sigma\) ise notlar ihmal ediyor; yazıp birleştirmek daha güvenli.</li>
+<li>Çekme ile eğilme aynı noktada: \(\sigma_{maks} = \sigma_ç + \sigma_e\). Askı örneğinde (Şekil 1, F = 13 620 daN) notta toplam 581,26 yazılmış; doğrusu 340,5 + 510,8 = 851,3 daN/cm². Yine de 1280'in altında, sonuç değişmiyor.</li>
+<li>Köşebent: \(F_1 e_1 = F_2 e_2\), \(F_1 + F_2 = F\) → \(l_i = F_i/(a\,\sigma_{kem})\) → kılavuzsuzsa \(+2a\).</li>
+<li>Dinamik (titreşimli, darbeli) yükte \(v_1\) tablodan (ör. 0,35); \(\sigma_{em}\) yerine \(\sigma_T\) ya da \(\tau_{em}\).</li>
+</ol></div>
+<ul class="soz">
+<li><b>Kalite faktörleri:</b> malzeme, hazırlık, kaynak metodu, kaynak malzemesi, personel, kontrol.</li>
+<li><b>Kaynak edilecek malzeme:</b> düşük C (%0,22 altı), yüksek süneklik ve tokluk, düşük alaşım, temiz yüzey, uygun ısıl iletkenlik ve genleşme.</li>
+<li><b>Konstrüktif:</b> dikişleri bir noktada yığma; dip boşluğu çentik yapar, V yerine X; kökü çekiye değil basıya zorla.</li>
+</ul>
+</div>
+
+<!-- LEHİM -->
+<div class="card" id="leh"><h2><span class="n">4</span>Lehim</h2>
+<p class="when">Ergimiş lehim kapiler etki ve difüzyonla yüzeyler arasına girip alaşım yapar; \(T_{çalışma} < T_{ergime}\).</p>
+<div class="r"><div class="f">Boşluk: yumuşak 0,05–0,2 mm; sert 0,1–0,25 mm; kritik 0,5 mm</div><div class="u">Kapiler etkinin çalıştığı aralık.</div></div>
+<div class="r"><div class="f">\(\sigma_l = \dfrac{F}{A}\): \(A = t\,b\) ya da \(\tfrac{\pi}{4}(d_a^2 - d_i^2)\)</div><div class="u">Çekme: alın bağlantısında önemli.</div></div>
+<div class="r"><div class="f">\(\tau_l = \dfrac{F}{A}\): \(A = l\,b\), \(2l\,b\), \(\dfrac{l\,b}{\cos\alpha}\), \(\pi d_a l\)</div><div class="u">Kesme: bindirme bağlantısında önemli (tek, çift bindirme, eğik, boru).</div></div>
+<div class="r"><div class="f">\(\tau_l = \dfrac{F_{çev}}{A} = \dfrac{2M_d}{d_a\,A}\), \(A = \pi d_a l\)</div><div class="u">Mile lehimli kol, boruda moment.</div></div>
+<div class="r"><div class="f">\(l_{opt} = t\,\dfrac{\sigma_{em}}{\tau_{em}}\); pratikte \((3\ldots5)\,t\)</div><div class="u">\(F_{levha} = b\,t\,\sigma_{em}\) = \(F_{lehim} = b\,l\,\tau_{em}\) eşitlemesi.</div></div>
+<div class="how"><b>Notlardaki çözüm yolu</b><ol>
+<li>Mile lehimli kol: \(M_d = F\cdot L\), \(A = \pi d b\), \(\tau = 2M_d/(dA) \le \tau_{em}\) → \(F_{maks}\) (örnekte 47 120 N).</li>
+<li>Basınçlı boru: eksenel kuvvet \(F = p\,\pi d^2/4\), \(A_l = \pi D l\) → \(l_{min}\); iyi bağlantı için \(l \approx D\).</li>
+</ol></div>
+<ul class="soz">
+<li><b>Kuvvet–boy grafiği:</b> \(l < l_{opt}\): zayıf yer lehim, kuvvet \(l\) ile doğrusal artar. \(l = l_{opt}\): lehimin kesme ve levhanın çekme dayanımı eşit. \(l > l_{opt}\): zayıf yer levha, kuvvet artmaz.</li>
+<li><b>Kaynak–lehim farkı:</b> kaynakta alın/köşe, lehimde bindirme veya iç içe; kaynakta ana malzeme erir, lehimde yalnız ilave metal; kaynakta ısıl gerilme ve çarpılma var. <b>Benzer:</b> sızdırmaz, kalıcı, ilave metal kullanılabilir.</li>
+<li><b>Şekillendirme:</b> bindirme yap (alın çekmede zayıf); alın gerekiyorsa uçlar eğik (temas yüzeyi artar); soyulmaya karşı uçları incelt (gerilme yığılması azalır).</li>
+</ul>
+</div>
+
+<!-- YAPIŞTIRMA -->
+<div class="card" id="yap"><h2><span class="n">5</span>Yapıştırma</h2>
+<p class="when">Gerilmeler lehimle aynı hesaplanır.</p>
+<div class="r"><div class="f">Film kalınlığı: anaerobik 0,02–0,1; epoksi 0,1–0,25; silikon ≥ 0,25 mm</div><div class="u">Kalınlaştıkça kesme mukavemeti düşer.</div></div>
+<div class="r"><div class="f">\(u = \dfrac{l}{t}\); çelik 7,5…5, Al 5…10, plastik 2…4</div><div class="u">Bindirme oranı.</div></div>
+<div class="r"><div class="f">\(F_1 = b\,t\,\sigma_{ak}\quad F_2 = \tau_{yap}\,l\,b = \tau_{yap}\,u\,t\,b\)</div><div class="u">Levha ve yapıştırma bağlantısının taşıyacağı en büyük kuvvet.</div></div>
+<div class="r"><div class="f">\(F_1 = F_2 \Rightarrow u_{opt} = \dfrac{\sigma_{ak}}{\tau_{yap}}\)</div><div class="u">İdeal tasarım.</div></div>
+<div class="how"><b>Notlardaki çözüm yolu</b><ol>
+<li>Kap tabanı: \(\tau = F/(\pi d h) \le \tau_{em}/S\) → \(h\); üretim gereği en az 3 mm.</li>
+<li>Kasnak–bilezik: \(F = \tau_{yap} A\), \(M_b = F d_1/2\); fırça sürtünmesi \(M_s\) ile karşılaştır.</li>
+</ol></div>
+<ul class="soz">
+<li><b>Sınıflandırma:</b> bileşen sayısı (tek, iki); ısıl karakter (termoplastik yumuşar, termoset sertleşir); kimyasal yapı (epoksi, poliüretan, siyanoakrilat, fenolik, akrilik).</li>
+<li><b>Kullanım:</b> sac takviyesi, boru, mil–göbek, fren ve debriyaj, ahşap–plastik, diğer bağlantıların kullanılamadığı yerler.</li>
+<li><b>Avantaj:</b> kolay ve ucuz; delik, çentik yok, gerilme yığılması yok; ısıl işlem yok, artık gerilme yok; her malzemeye, çok ince parçaya; gerilme düzgün, yorulma riski düşük; sızdırmaz; galvanik korozyon yok; hassas tolerans gerekmez; sönüm ve yalıtım; mukavemet/ağırlık iyi.</li>
+<li><b>Dezavantaj:</b> sıcaklıkta (80–120 °C) mukavemet düşer; yüzey temizliği şart; çekme ve soyulmada zayıf (kaymaya dayanıklı); kür süresi; sürünme; analizi zor; tahribatsız muayene zor; çevreden etkilenir; solventlere dayanıksız.</li>
+</ul>
+</div>
+
+<!-- PERÇİN -->
+<div class="card" id="per"><h2><span class="n">6</span>Perçin</h2>
+<p class="when">Dört kontrol; emniyet hesabı en çok zorlanan perçine yapılır.</p>
+<div class="r"><div class="f">\(\tau_s = \dfrac{F}{\frac{\pi d^2}{4}\,z\,n}\)</div><div class="u">Şaft kesilmesi; \(z\) perçin, \(n\) tesir sayısı (tek 1, çift 2).</div></div>
+<div class="r"><div class="f">\(\sigma_1 = \dfrac{F}{d_1\,s\,z}\)</div><div class="u">Delik yan yüzeyi ezilmesi; \(s\) farklıysa \(s_{min}\). Levha ve perçinden \(\sigma_{em}\)'i küçük olan.</div></div>
+<div class="r"><div class="f">\(\sigma_ç = \dfrac{F}{(b - z_{kr}\,d_1)\,s}\)</div><div class="u">Levhada çekme (kopma); \(z_{kr}\) kritik kesitteki perçin sayısı.</div></div>
+<div class="r"><div class="f">\(\tau_k = \dfrac{F}{z_{kr}\cdot 2\left(e_1 - \frac{d_1}{2}\right)s}\)</div><div class="u">Levha yırtılması; \(e_1 \ge 1{,}75\,d_1\) ise genelde hesaplanmaz. Ayrıca \(s > 0{,}4\,d\).</div></div>
+<div class="r"><div class="f">\(F_F = \dfrac{F}{z}\quad F_{m1} = \dfrac{F\,l\,r_1}{\sum r_i^2}\quad F_{mi} = F_{m1}\dfrac{r_i}{r_1}\)</div><div class="u">Merkezi ve eksantrik pay; \(r\): perçin grubunun ağırlık merkezine uzaklık.</div></div>
+<div class="r"><div class="f">\(F_o = \sqrt{F_F^2 + F_m^2}\) (dikse)</div><div class="u">Aynı doğrultudaysa cebirsel topla (notta 1. perçin \(F_F + F_m\)).</div></div>
+<div class="r"><div class="f">\(F = (\sigma_N\,\mu + \tau_s)\dfrac{\pi d^2}{4}\)</div><div class="u">Genel durum: sürtünme + kesmeyle taşınan toplam kuvvet.</div></div>
+<div class="how"><b>Notlardaki çözüm yolu</b><ol>
+<li>"En fazla ne kadar \(F\)?" sorusunda her kontrolden ayrı \(F\) çöz (kesilme, ezilme, kopma); <b>en küçüğü</b> cevap (örnekte 2155 daN).</li>
+<li>Çift tesirli ek levhalıda: \(2F\) 8 perçine gidiyorsa \(F\) 4 perçine, \(z = 4\); \(s = \min(s_2, 2s_1)\).</li>
+<li>Boyutlandırma (fren bandı): kesmeden ve ezilmeden \(d_1\) bul, büyüğünü al ve yuvarla; levha çekmesinden \(b\).</li>
+<li>Eksantrik: \(M = F\cdot e\), uzaklıklar eşitse \(F_m\) eşit; payları topla, en büyük perçinle \(\tau\) ve \(\sigma\) kontrol et.</li>
+</ol></div>
+<ul class="soz">
+<li><b>Sıcak perçinleme:</b> \(d > 10\) mm çelik, 1000–1100 °C'ye ısıtılır; soğurken kısalır, gövdede eksenel ön gerilme oluşur, levhalar sıkı kenetlenir. <b>Soğuk:</b> \(d < 10\) mm çelik ve Al, Cu, pirinç; ısıtmadan dövülür, ısıl genleşme yok.</li>
+<li><b>Levha perçinden zayıfsa:</b> delik yüzeyi ezilmesi, levhada çekme (kopma), levhada kesme (yırtılma, çoğu zaman ihmal) kontrol edilir.</li>
+</ul>
+</div>
+
+<!-- CIVATA -->
+<div class="card" id="civ"><h2><span class="n">7</span>Cıvata</h2>
+<p class="when">Notlarda 11 çözümlü soru. Statik (sürtünme bağlı) ve dinamik (ön gerilme üçgeni) olmak üzere iki ana kalıp.</p>
+<div class="sub">Geometri ve sıkma</div>
+<div class="r"><div class="f">\(a.b\): \(\sigma_{kop} = a\cdot100\), \(\sigma_{ak} = a\cdot b\cdot10\) N/mm²</div><div class="u">Kalite sınıfı (8.8 → 800 ve 640).</div></div>
+<div class="r"><div class="f">\(d_s = \dfrac{d_2 + d_3}{2}\quad A_s = \dfrac{\pi d_s^2}{4}\)</div><div class="u">Gerilme kesiti.</div></div>
+<div class="r"><div class="f">\(\tan\varphi = \dfrac{P}{\pi d_2}\quad \tan\rho' = \dfrac{\mu}{\cos(\alpha/2)}\)</div><div class="u">Metrikte \(\alpha = 60°\); kare profilde \(\alpha = 0\), \(\tan\rho' = \mu\).</div></div>
+<div class="r"><div class="f">\(M_{s,ç} = F_{ön}\left[\dfrac{d_2}{2}\tan(\varphi \pm \rho') + \mu_K\,r_a\right]\)</div><div class="u">Sıkma (+), çözme (−). \(r_a = D_K/2\); verilmemişse \(r_a \approx 0{,}7\,d\).</div></div>
+<div class="r"><div class="f">\(F_{ön} = \dfrac{S\,F}{i\,\mu\,z}\)</div><div class="u">Statik enine yük; \(i\) sürtünme yüzeyi sayısı (2 levha 1, 3 levha 2), \(z\) cıvata sayısı.</div></div>
+<div class="r"><div class="f">\(\sigma_ç = \dfrac{F_{ön}}{A_s}\quad \tau_b = \dfrac{F_{ön}\frac{d_2}{2}\tan(\varphi+\rho')}{\pi d_s^4/32}\cdot\dfrac{d_s}{2}\quad \sigma_v = \sqrt{\sigma_ç^2 + 3\tau_b^2}\)</div><div class="u">Sıkarken gövde. Somun altı sürtünmesi burulmaya girmez.</div></div>
+<div class="r"><div class="f">\(A_p = i\,\pi d_2 H_1\quad p = \dfrac{F_{ön}}{A_p} \le p_{em}\quad m = i\,P\)</div><div class="u">Diş ezilmesi ve somun yüksekliği.</div></div>
+<div class="sub">Ön gerilme üçgeni</div>
+<div class="r"><div class="f">\(C_z = \dfrac{E_c A_c}{l_c}\quad C_D = \dfrac{E_D A_D}{l_D}\quad \dfrac{1}{C_z} = \dfrac{1}{C_1} + \dfrac{1}{C_2}\)</div><div class="u">Rijitlikler; kademeli cıvata ya da araya konan yay seri bağlı.</div></div>
+<div class="r"><div class="f">\(F_{iş} = \dfrac{p\,A_{piston}}{z}\quad F_z = F_{iş}\dfrac{C_z}{C_z + C_D}\quad F_b = F_{iş}\dfrac{C_D}{C_z + C_D}\)</div><div class="u">Cıvataya binen ek yük ve flanştan kalkan yük.</div></div>
+<div class="r"><div class="f">\(F_{maks} = F_{ön} + F_z\quad F_{ön}' = F_{ön} - F_b\)</div><div class="u">Sızdırmazlık sınırı \(F_{ön}' = 0\) → \(F_{ön} = F_b\). Conta basıncı \(\sigma_{conta} = z F_{ön}'/A_{conta}\).</div></div>
+<div class="r"><div class="f">\(F_z = F_{iş}\,n\,\dfrac{C_z}{C_z + C_D}\), \(n = \dfrac{l}{l_k}\)</div><div class="u">Kuvvet flanşın iç bölgelerinden etkiyorsa.</div></div>
+<div class="r"><div class="f">\(F_{genlik} = \dfrac{F_z}{2}\quad S = \dfrac{\sigma_A}{F_{genlik}/A_s}\)</div><div class="u">Sürekli mukavemet kontrolü.</div></div>
+<div class="how"><b>Notlardaki çözüm yolu</b><ol>
+<li><b>Sürtünme bağlı (enine yük):</b> \(F_{ön} = SF/(i\mu z)\) → \(M_s\) → \(\sigma_ç\), \(\tau_b\), \(\sigma_v\) → \(\sigma_{ak} \ge \sigma_v\) olan en düşük kalite (örnekte 6.8).</li>
+<li><b>Basınçlı kapak, en büyük basınç:</b> \(M_s\)'den \(F_{ön}\) → sızdırmazlık \(F_{ön} = F_b = F_{iş}\,C_D/(C_z + C_D)\) → \(F_{iş}\) → \(z F_{iş} = p\,\pi D^2/4\) → \(p_{maks}\).</li>
+<li><b>Flanşlı boru (test basıncı):</b> \(p_{test} = 1{,}5\,p\) → \(F_{iş}\) → \(F_{ön} = 10F_{iş}\) gibi verilen oran → \(F_b\), \(F_{ön}'\), conta basıncı → \(F_{maks}/A_s\) → \(\sigma_{ak} = 2\sigma_ç\) (S = 2) ile kalite.</li>
+<li><b>Diyagramlı soru:</b> \(F_{ön} = C_z\lambda = C_D\delta\) → \(C_z/C_D = \delta/\lambda\) → \(F_z\), \(F_b\); \(F_{ön}' = 0\) için \(F_{iş} = F_{ön}(C_z + C_D)/C_D\).</li>
+<li><b>Çok rijit cıvata (\(F_b > F_{ön}\)):</b> bağlantı ayrılır, işletme kuvvetinin tamamını cıvata taşır, \(F_{ön}' = 0\).</li>
+<li><b>Diferansiyel vida:</b> iki vidanın \(d_2\) ve \(\varphi\)'si ayrı; ilerleme \(\Delta h = h_1 - h_2\), momentler \(F\frac{d_2}{2}\tan(\varphi \pm \rho')\) toplanır.</li>
+</ol></div>
+<ul class="soz">
+<li><b>Profiller:</b> metrik 60°, Whitworth 55°, trapez 30°, testere 3°/30°, yuvarlak 30°.</li>
+<li><b>Otoblokaj ve verim:</b> \(\tan(\varphi - \rho') \le 0\) → \(\varphi \le \rho'\). \(\eta = \tan\varphi/\tan(\varphi+\rho')\); otoblokajlıda \(\eta_{maks} \approx \varphi/(2\varphi) = 1/2\), %50'yi geçemez.</li>
+<li><b>Dinamik hasar bölgeleri:</b> ilk yük taşıyan diş dibi (%65), vida dişi çıkışı (%20), cıvata başı geçiş radyüsü (%15). Önlem: elastik somun, özel şekilli somun, kontra somun, ensat kovanı, büyük baş radyüsü.</li>
+<li><b>Uzar cıvata:</b> gövde çapı diş dibi çapından küçük; \(C_z\) düşer, \(F_z\) küçülür, yorulma ömrü uzar. Diğer çözümler: cıvatayı uzatmak, uzatma kovanı, elastik pul, sıkışan burç.</li>
+<li><b>Sıkışan burç:</b> serbest sıkışma boyunu artırır, cıvataya seri parça gibi girer; \(C_z = EA/l\) azalır, üçgende uzama doğrusu yatıklaşır, \(F_z\) küçülür.</li>
+<li><b>Motor kapağı cıvatası hasarı:</b> statik (akma), dinamik (yorulma), gevşeme kontrolleri; tedbir: güvenli ön gerilme, esnek cıvata, büyük geçiş radyüsü, yüksek akma ve düşük genleşmeli malzeme.</li>
+</ul>
+</div>
+
+<!-- MİL GÖBEK -->
+<div class="card" id="mil"><h2><span class="n">8</span>Mil–göbek: kuvvet bağlı</h2>
+<p class="when">Pres geçme, sıkma geçme, konik geçme. Notlarda 10 çözümlü soru.</p>
+<div class="r"><div class="f">\(M_d\,[\text{N·m}] = 9550\,\dfrac{P\,[\text{kW}]}{n\,[\text{d/dak}]}\quad M_s = k\,M_d\)</div><div class="u">\(k\): sakin \(\le 1{,}25\), orta darbeli 1,5, kuvvetli darbeli 2. 1 BG = 0,736 kW.</div></div>
+<div class="r"><div class="f">\(M_s = \pi d\,b\,p\,\mu\,\dfrac{d}{2}\quad F_e = \pi d\,b\,p\,\mu\)</div><div class="u">Pres geçmede iletilen moment ve eksenel presleme kuvveti.</div></div>
+<div class="r"><div class="f">\(\Delta d = \dfrac{p\,d}{E_G}\left(\dfrac{1+Q_G^2}{1-Q_G^2} + \nu_G\right) + \dfrac{p\,d}{E_M}\left(\dfrac{1+Q_M^2}{1-Q_M^2} - \nu_M\right)\)</div><div class="u">Genel hâl. Aynı malzeme: \(\Delta d = \dfrac{p\,d}{E}\left[\dfrac{1+Q_G^2}{1-Q_G^2} + \dfrac{1+Q_M^2}{1-Q_M^2}\right]\).</div></div>
+<div class="r"><div class="f">\(\Delta d = \dfrac{2\,p\,d}{E(1-Q_G^2)}\), \(Q_G = \dfrac{d}{d_{Gd}}\), \(Q_M = \dfrac{d_{Mi}}{d}\)</div><div class="u">Dolu mil (\(Q_M = 0\)), aynı malzeme.</div></div>
+<div class="r"><div class="f">\(\Delta U = 0{,}8(R_{zM} + R_{zG})\quad S = \Delta d + \Delta U\)</div><div class="u">Pürüz ezilmesi; gereken toplam sıkılık.</div></div>
+<div class="r"><div class="f">\(\Delta_{min} = A_{a1} - A_{ü2}\quad \Delta_{maks} = A_{ü1} - A_{a2}\)</div><div class="u">1 mil, 2 delik; \(A_ü\) üst, \(A_a\) alt sapma.</div></div>
+<div class="r"><div class="f">Göbek: \(\sigma_{tGi} = p\dfrac{1+Q_G^2}{1-Q_G^2}\), \(\sigma_{rGi} = -p\), \(\sigma_{maksG} = \dfrac{2p}{1-Q_G^2}\)<br>Mil: \(\sigma_{maksM} = \dfrac{2p}{1-Q_M^2}\)</div><div class="u">Mohr eşdeğeri \(\le \sigma_{em} = (0{,}8\ldots0{,}9)\,\sigma_{Ak}\).</div></div>
+<div class="r"><div class="f">\(t_{gerekli} = t_{çevre} + \dfrac{U_{maks} + U_{M0}}{\alpha\,d}\)</div><div class="u">Isıl montaj; montaj boşluğu \(U_{M0} \approx d/1000\).</div></div>
+<div class="r"><div class="f">Sıkma geçme: \(M_s = \mu F_N d\), \(F_N = i\,F_{ön}\), \(p = \dfrac{F_N}{d\,b}\)</div><div class="u">Yarık göbekte moment dengesi \(i\,F_{ön}\,l_S = F_N\,l_N\); kolda \(M_d = F\,l\).</div></div>
+<div class="r"><div class="f">Konik: \(\tan\dfrac{\alpha}{2} = \dfrac{d_2 - d_1}{2l}\), \(C = 2\tan\dfrac{\alpha}{2}\), \(d_m = \dfrac{d_1 + d_2}{2}\)</div><div class="u">Eğim, koniklik, ortalama çap.</div></div>
+<div class="r"><div class="f">\(M_s = \mu\,p\,A\,\dfrac{d_m}{2}\quad F_{e} = \dfrac{2M_s}{\mu\,d_m}\tan\left(\dfrac{\alpha}{2} \pm \rho\right)\)</div><div class="u">Sıkma (+), çözme (−). Otoblokaj: \(F_{çözme} \le 0\) → \(\alpha \le 2\rho\).</div></div>
+<div class="how"><b>Notlardaki çözüm yolu (pres geçme, tolerans seçimi)</b><ol>
+<li>\(M_d = 9550P/n\) → \(M_s = k M_d\) → \(M_s = \pi d b p \mu d/2\)'den \(p\).</li>
+<li>\(Q_G\), \(Q_M\) → \(\Delta d\) → \(\Delta U\) → \(S = \Delta d + \Delta U\).</li>
+<li>\(\Delta_{min} = A_{a1} - A_{ü2} \ge S\) → \(A_{a1}\) en az ne olmalı → tablodan ilk uyan geçme (örneklerde s6, t6, u6).</li>
+<li>Seçilen geçmede \(\Delta_{maks} - \Delta U = \Delta d_{maks}\) → \(p_{maks}\) → \(\sigma_{maks} = 2p_{maks}/(1-Q_G^2) \le \sigma_{Ak}\). Aşıyorsa bir küçük geçmeye in (örnekte u6 ve t6 emniyetsiz, s6 emniyetli).</li>
+<li>Montaj: \(F_e = \pi d b p \mu\) ya da sıcaklık \(t = t_0 + (U_{maks} + d/1000)/(\alpha d)\).</li>
+</ol></div>
+<ul class="soz">
+<li><b>Tolerans tespiti:</b> alt sınır momenti emniyetle taşıyacak kadar büyük, üst sınır plastik deformasyon yapmayacak kadar küçük. Geçme şekilleri: %100 sıkı, çoğunlukla sıkı, çoğunlukla boşluklu, %100 boşluklu.</li>
+<li><b>Boyuna pres geçmede kuvvet–zaman:</b> \(F_e = \pi d x p \mu\); temas boyu \(x\) arttıkça doğrusal artar, \(x = b\)'de en büyük.</li>
+<li><b>Basınçlı yağla montaj (konik):</b> göbekteki kanallardan yüksek basınçlı yağ, yağ filmi sürtünmeyi sıfırlar; basınç kesilince yağ boşalır, parçalar kenetlenir.</li>
+</ul>
+</div>
+
+<!-- KAMA PİM PERNO -->
+<div class="card" id="kama"><h2><span class="n">9</span>Şekil bağlı: kama, feder, profilli mil, pim, perno</h2>
+<p class="when">Moment fiziksel takılmayla iletilir; temel hasar yan yüzey ezilmesi.</p>
+<div class="r"><div class="f">Yuvalı kama: \(M_s = \mu F_N d \ge k M_b\), \(p = \dfrac{F_N}{l\,b}\), \(F_t = \dfrac{2M_d}{d}\)</div><div class="u">Momentin 1/3'ü sürtünme, 2/3'ü kesmeyle iletilir.</div></div>
+<div class="r"><div class="f">Feder: \(F_t = \dfrac{2M_d}{d}\), \(\tau_k = \dfrac{F_t}{b\,l}\), \(p_M = \dfrac{F_t}{t_1 l}\), \(p_G = \dfrac{F_t}{t_2 l}\)</div><div class="u">Üç hesaptan büyük \(l\) seçilir; uçları yuvarlak kamada \(l = l_{maks} + b\).</div></div>
+<div class="r"><div class="f">Mil çapı: \(\tau_b = \dfrac{16 M_b}{\pi d^3}\) → \(d = \sqrt[3]{\dfrac{16 M_b}{\pi \tau_{em}}}\)</div><div class="u">Feder sorularının a şıkkı; bulunan çapı tablodan yuvarla.</div></div>
+<div class="r"><div class="f">Kamalı mil: \(F_t = \dfrac{M_d}{r_m}\), \(r_m = 0{,}25(d_1 + d_2)\), \(h = 0{,}5(d_2 - d_1)\), \(p \approx \dfrac{F_t}{h\,l\,i\,k}\)</div><div class="u">\(k\): içten merkezleme 0,75, profilden 0,90; üçgen 0,5, evolvent 0,75. \(i\) profil sayısı.</div></div>
+<div class="r"><div class="f">Poligon: \(p \approx \dfrac{M_d}{l(2{,}36\,d_1 e_1 + 0{,}05\,d_1^2)}\) (üç bölgeli)</div><div class="u">Dört bölgelide \(l(\pi d_r e_r + 0{,}05 d_r^2)\); amaç çentik etkisini sıfırlamak.</div></div>
+<div class="r"><div class="f">Radyal pim: \(F_t = \dfrac{M_d}{D}\), \(\tau = \dfrac{F_t}{\pi d^2/4}\), \(p_G = \dfrac{M_d}{t\,d(D+t)}\), \(p_M = \dfrac{6M_d}{d\,D^2}\)</div><div class="u">Önerilen \(d/D = 0{,}2\ldots0{,}3\).</div></div>
+<div class="r"><div class="f">Eksenel pim: \(F_t = \dfrac{M_d}{D/2}\), \(p = \dfrac{4M_d}{l\,d\,D}\)</div><div class="u">\(l = (1\ldots1{,}5)D\).</div></div>
+<div class="r"><div class="f">Eğilmeye çalışan pim: \(M_e = F h\), \(W_e = \dfrac{d\,t^2}{6}\), \(p_{maks} = \dfrac{F(4 + 6h/t)}{d\,t}\)</div><div class="u">\(t/d = 4\ldots5\).</div></div>
+<div class="r"><div class="f">Perno: \(\sigma_e = \dfrac{32\,F(b+a)/4}{\pi d^3}\), \(\tau = \dfrac{F}{2\pi d^2/4}\), \(p_P = \dfrac{F}{b\,d}\), \(p_G = \dfrac{F}{2 b_1 d}\)</div><div class="u">Eğilme, iki kesitte kesme, perno ve göbek (çatal) ezilmesi.</div></div>
+<div class="how"><b>Notlardaki çözüm yolu</b><ol>
+<li>Feder: \(M_d\) (gerekirse \(k\) ile) → \(F_t = 2M_d/d\) → üç eşitsizlikten üç \(l\) → en büyüğü + \(b\) → standart boya yuvarla (örnekler: 193,4 → 200 mm; 82 mm; 151 mm).</li>
+<li>Pim: \(p_M\), \(p_G\), \(\tau\)'yu ayrı ayrı hesapla, her birini kendi emniyet değeriyle karşılaştır.</li>
+</ol></div>
+<ul class="soz"><li><b>Profilli mil sınıflandırması:</b> standart (kamalı), üçgen, poligon, evolvent; şekil çizerek.</li></ul>
+</div>
+</div>
+
+<h2 id="dis" style="scroll-margin-top:60px">Kapsam dışı: yay, mil–aks, kavrama</h2>
+<p class="note">Notun son 9 sayfası bu konular. Bu vizenin kapsamı pim–pernoya kadar; aşağıdakileri yalnız tanıman için kısaltılmış olarak bıraktım.</p>
+<div class="sheet">
+<div class="card out"><h2><span class="n">–</span>Yaylar</h2>
+<div class="r"><div class="f">\(C = \dfrac{F}{\delta}\quad W = \tfrac12 F\delta = \dfrac{F^2}{2C}\)</div><div class="u">Seri: \(1/C = \sum 1/C_i\) (yumuşar); paralel: \(C = \sum C_i\) (sertleşir).</div></div>
+<div class="r"><div class="f">\(\tau_{maks} = k_w\dfrac{8FD}{\pi d^3}\quad C = \dfrac{G d^4}{8 D^3 i}\quad k_w = \dfrac{4C_k - 1}{4C_k - 4} + \dfrac{0{,}615}{C_k}\)</div><div class="u">Helisel yay; \(C_k = D/d\). Yaprak yay \(F_{maks} = \frac{b h^2}{6l}\sigma_{em}\), \(\delta = \frac{4Fl^3}{Ebh^3}\).</div></div>
+</div>
+<div class="card out"><h2><span class="n">–</span>Mil ve aks</h2>
+<div class="r"><div class="f">\(d = \sqrt[3]{\dfrac{16 M_b}{\pi\tau_{em}}}\), aks \(d = \sqrt[3]{\dfrac{32 M_e}{\pi\sigma_{em}}}\)</div><div class="u">Kaba boyutlandırma. Kontrol: \(\sigma_v = \sqrt{\sigma_e^2 + 3(K_d\tau_b)^2}\), \(S = \dfrac{\sigma_D b_0 b_1}{\sigma_{vg}\beta_k}\).</div></div>
+<div class="r"><div class="f">\(\omega_n = \sqrt{C/m}\), \(n = (0{,}85\ldots0{,}9)n_k\) ya da \((1{,}1\ldots1{,}15)n_k\)</div><div class="u">Kritik devir; işletme devri %10–15 uzak.</div></div>
+</div>
+<div class="card out"><h2><span class="n">–</span>Kavramalar</h2>
+<div class="r"><div class="f">\(M_s = \tfrac23\pi p\mu(r_d^3 - r_i^3)\,i\quad F_e = p\pi(r_d^2 - r_i^2)\)</div><div class="u">Diskli ve lamelli; \(i = z_i + z_d - 1\). Konikte \(\sin\alpha\)'ya böl.</div></div>
+<div class="r"><div class="f">\(F_m = m\,r_s\,\omega^2\)</div><div class="u">Merkezkaç kavrama: devreye girme \(F_N = 0\), \(F_m = 2F_y\).</div></div>
+</div>
+</div>
+<p class="note" style="margin-bottom:40px">Formüllerin şekilli anlatımı: <a href="https://claude.ai/artifact/YXTsXyRZSG86JYeLjnY3BP">Sayısal Kitap</a> · tek sayfalık özet: <a href="https://claude.ai/artifact/A3Wh6yLKjmsjs2gm9BH8i1">Formül Kâğıdı</a>.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],output:'mathml',throwOnError:false});}catch(e){}
+try{const MAP={'¸':'̧','¨':'̈','˘':'̆','˙':'̇','ˇ':'̌','´':'́','`':'̀','^':'̂','˜':'̃'};
+document.querySelectorAll('math mover[accent="true"]').forEach(mv=>{const b=mv.children[0],a=mv.children[1];if(!b||!a)return;const c=MAP[a.textContent];if(!c||b.textContent.length!==1)return;const ch=(b.textContent+c).normalize('NFC');if(ch.length!==1)return;const n=document.createElementNS('http://www.w3.org/1998/Math/MathML',b.localName);for(const at of b.attributes)n.setAttribute(at.name,at.value);n.textContent=ch;mv.replaceWith(n);});}catch(e){}
+}
+</script>
